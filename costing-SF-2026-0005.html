@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kalkulyasiya · Alzoni ERP</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="css/app.css">
@@ -112,49 +113,45 @@
             </div>
             <div class="table-wrap">
                 <table class="table" id="cost-lines">
-                    <thead><tr><th>Xammal</th><th>Sex</th><th class="num">Lazım olan</th><th class="num">Real qalıq</th><th class="num">Rezerv</th><th class="num">Sərbəst</th><th class="num">Satınalmaya</th><th class="num">Son alış qiyməti</th><th class="num">Məbləğ</th></tr></thead>
+                    <thead><tr><th>Xammal</th><th>Sex</th><th class="num">Lazım olan</th><th class="num" title="Sexin öz anbarındakı sərbəst qalıq, əl ilə daxil edilir">Sex anbarı <small class="muted">sərbəst</small></th><th class="num" title="Mərkəzi anbarın sərbəst qalığı, sex anbarına keçən miqdar çıxılır">Mərkəzi anbar <small class="muted">sərbəst</small></th><th class="num">Satınalmaya</th><th class="num">Son alış qiyməti</th><th class="num">Məbləğ</th></tr></thead>
                     <tbody>
-                    <tr data-qty="7" data-name="MDF lövhə 16 mm" data-sex="Laminasiya sexi" data-unit="ədəd" data-real="22" data-reserve="12" data-buy="0">
+                    <tr data-per="7" data-name="MDF lövhə 16 mm" data-sex="Laminasiya sexi" data-unit="ədəd" data-central="10">
                         <td>MDF lövhə 16 mm</td>
                         <td>Laminasiya sexi</td>
-                        <td class="num">7 ədəd</td>
-                        <td class="num">22 ədəd</td>
-                        <td class="num muted">12 ədəd</td>
-                        <td class="num">10 ədəd</td>
-                        <td class="num"><span class="badge badge-green" title="Sərbəst qalıqdan 7 ədəd ayrılır">Anbardan 7</span></td>
+                        <td class="num" data-need></td>
+                        <td class="num"><input class="input-stock" type="number" min="0" step="any" name="sexStock_XM-002-lam" value="2" aria-label="Sex anbarı, sərbəst: MDF lövhə 16 mm (Laminasiya sexi)"></td>
+                        <td class="num" data-central-cell></td>
+                        <td class="num" data-buy-cell></td>
                         <td class="num"><span data-price="38.00">38.00 AZN</span></td>
                         <td class="num" data-amount></td>
                     </tr>
-                    <tr data-qty="5" data-name="MDF lövhə 16 mm" data-sex="Yumşaq sexi" data-unit="ədəd" data-real="22" data-reserve="12" data-buy="2">
+                    <tr data-per="5" data-name="MDF lövhə 16 mm" data-sex="Yumşaq sexi" data-unit="ədəd" data-central="10">
                         <td>MDF lövhə 16 mm</td>
                         <td>Yumşaq sexi</td>
-                        <td class="num">5 ədəd</td>
-                        <td class="num">22 ədəd</td>
-                        <td class="num muted">12 ədəd</td>
-                        <td class="num">10 ədəd</td>
-                        <td class="num"><span class="badge badge-red" title="Sərbəst qalıqdan 3 ədəd, 2 ədəd satınalmadan">2 ədəd</span></td>
+                        <td class="num" data-need></td>
+                        <td class="num"><input class="input-stock" type="number" min="0" step="any" name="sexStock_XM-002-yum" value="0" aria-label="Sex anbarı, sərbəst: MDF lövhə 16 mm (Yumşaq sexi)"></td>
+                        <td class="num" data-central-cell></td>
+                        <td class="num" data-buy-cell></td>
                         <td class="num"><span data-price="38.00">38.00 AZN</span></td>
                         <td class="num" data-amount></td>
                     </tr>
-                    <tr data-qty="4" data-name="Dekorativ aksesuar (xüsusi)" data-unit="ədəd" data-real="0" data-reserve="0" data-buy="4" data-sex="Yumşaq sexi">
+                    <tr data-per="4" data-name="Dekorativ aksesuar (xüsusi)" data-sex="Yumşaq sexi" data-unit="ədəd" data-central="0">
                         <td>Dekorativ aksesuar (xüsusi)</td>
                         <td>Yumşaq sexi</td>
-                        <td class="num">4 ədəd</td>
-                        <td class="num">0 ədəd</td>
-                        <td class="num muted">0 ədəd</td>
-                        <td class="num">0 ədəd</td>
-                        <td class="num"><span class="badge badge-red">4 ədəd</span></td>
+                        <td class="num" data-need></td>
+                        <td class="num"><input class="input-stock" type="number" min="0" step="any" name="sexStock_XM-009" value="0" aria-label="Sex anbarı, sərbəst: Dekorativ aksesuar (xüsusi) (Yumşaq sexi)"></td>
+                        <td class="num" data-central-cell></td>
+                        <td class="num" data-buy-cell></td>
                         <td class="num"><input class="input-price" type="number" min="0.01" step="0.01" required name="price_XM-009" value="" placeholder="Əl ilə" aria-label="Qiymət: Dekorativ aksesuar (xüsusi)"></td>
                         <td class="num" data-amount></td>
                     </tr>
-                    <tr data-qty="2" data-name="Metal ayaq dəsti" data-unit="dəst" data-real="6" data-reserve="5" data-buy="1" data-sex="Çilingər sexi">
+                    <tr data-per="2" data-name="Metal ayaq dəsti" data-sex="Çilingər sexi" data-unit="dəst" data-central="1">
                         <td>Metal ayaq dəsti</td>
                         <td>Çilingər sexi</td>
-                        <td class="num">2 dəst</td>
-                        <td class="num">6 dəst</td>
-                        <td class="num muted">5 dəst</td>
-                        <td class="num">1 dəst</td>
-                        <td class="num"><span class="badge badge-red">1 dəst</span></td>
+                        <td class="num" data-need></td>
+                        <td class="num"><input class="input-stock" type="number" min="0" step="any" name="sexStock_YF-003" value="0" aria-label="Sex anbarı, sərbəst: Metal ayaq dəsti (Çilingər sexi)"></td>
+                        <td class="num" data-central-cell></td>
+                        <td class="num" data-buy-cell></td>
                         <td class="num"><span data-price="23.00">23.00 AZN</span></td>
                         <td class="num" data-amount></td>
                     </tr>
@@ -162,7 +159,7 @@
                 </table>
             </div>
             <div class="card-foot">
-                <p class="note"><strong data-buy-count>2 xammal</strong> satınalmaya getməlidir. Sərbəst = real qalıq − rezerv.</p>
+                <p class="note"><strong data-buy-count>0 xammal</strong> satınalmaya getməlidir. Sex anbarının qalığı əl ilə yazılır və mərkəzi anbardan çıxılır. Əvvəl sex anbarı, sonra mərkəzi anbar istifadə olunur.</p>
                 <button class="btn btn-primary btn-small" type="button" data-open-purchase>Satınalmaya göndər</button>
             </div>
         </section>
@@ -202,12 +199,44 @@
         const round = value => Math.round((value + Number.EPSILON) * 100) / 100;
         const num = id => Number(document.getElementById(id).value) || 0;
         const set = (id, value) => document.getElementById(id).textContent = money(value);
+            const fmt = v => String(Math.round(v * 1000) / 1000).replace('.', ',');
+        const orderQty = Number(document.getElementById('r-order').dataset.orderQty) || 1;
+        const lines = [...document.querySelectorAll('#cost-lines tbody tr[data-name]')];
+        const restock = () => {
+            const sexBy = {};
+            lines.forEach(r => {
+                const v = Math.max(0, Number(r.querySelector('.input-stock').value) || 0);
+                sexBy[r.dataset.name] = (sexBy[r.dataset.name] || 0) + v;
+            });
+            const left = {};
+            lines.forEach(r => {
+                const d = r.dataset, u = d.unit, base = Number(d.central);
+                const central = Math.max(0, base - sexBy[d.name]);
+                if (!(d.name in left)) left[d.name] = central;
+                const need = Number(d.per) * orderQty;
+                const sex = Math.max(0, Number(r.querySelector('.input-stock').value) || 0);
+                const fromSex = Math.min(sex, need);
+                const fromCentral = Math.min(left[d.name], need - fromSex);
+                left[d.name] -= fromCentral;
+                const buy = Math.round((need - fromSex - fromCentral) * 1000) / 1000;
+                Object.assign(d, { need, fromSex, fromCentral, buy, centralNow: central });
+                r.querySelector('[data-need]').textContent = `${fmt(need)} ${u}`;
+                const cc = r.querySelector('[data-central-cell]');
+                cc.innerHTML = `${fmt(central)} ${u}` + (sexBy[d.name] ? `<small class="stock-was" title="Sex anbarına keçən ${fmt(sexBy[d.name])} ${u} çıxılıb">${fmt(base)} − ${fmt(sexBy[d.name])}</small>` : '');
+                const parts = [fromSex && `sex anbarından ${fmt(fromSex)}`, fromCentral && `mərkəzi anbardan ${fmt(fromCentral)}`, buy && `satınalmadan ${fmt(buy)}`].filter(Boolean).join(', ');
+                r.querySelector('[data-buy-cell]').innerHTML = buy
+                    ? `<span class="badge badge-red" title="${parts} ${u}">${fmt(buy)} ${u}</span>`
+                    : `<span class="badge badge-green" title="${parts} ${u}">Anbardan ${fmt(need)}</span>`;
+            });
+            document.querySelector('[data-buy-count]').textContent = lines.filter(r => +r.dataset.buy > 0).length + ' xammal';
+        };
         const recalc = () => {
             let material = 0;
-            document.querySelectorAll('#cost-lines tbody tr').forEach(row => {
-                const fixed = row.dataset.price || row.querySelector('[data-price]')?.dataset.price;
-                const price = fixed ? Number(fixed) : Number(row.querySelector('input').value) || 0;
-                const amount = price * Number(row.dataset.qty);
+            restock();
+            lines.forEach(row => {
+                const fixed = row.querySelector('[data-price]')?.dataset.price;
+                const price = fixed ? Number(fixed) : Number(row.querySelector('.input-price').value) || 0;
+                const amount = price * Number(row.dataset.per);
                 row.querySelector('[data-amount]').textContent = money(amount);
                 material += amount;
             });
@@ -237,7 +266,7 @@
             </div>
             <div class="table-wrap">
                 <table class="table purchase-table">
-                    <thead><tr><th>Xammal</th><th>Sex</th><th class="num">Lazım olan</th><th class="num">Real qalıq</th><th class="num">Rezerv</th><th class="num">Alınmalı</th><th>Nə vaxt lazımdır</th></tr></thead>
+                    <thead><tr><th>Xammal</th><th>Sex</th><th class="num">Lazım olan</th><th class="num">Sex anbarından</th><th class="num">Mərkəzi anbardan</th><th class="num">Alınmalı</th><th>Nə vaxt lazımdır</th></tr></thead>
                     <tbody data-purchase-rows></tbody>
                 </table>
             </div>
@@ -255,30 +284,28 @@
             const tbody = dialog.querySelector('[data-purchase-rows]');
             const openBtn = document.querySelector('[data-open-purchase]');
             const sent = document.querySelector('[data-purchase-sent]');
-            const rows = [...document.querySelectorAll('#cost-lines tbody tr[data-name]')];
-            const fmt = v => String(v).replace('.', ',');
-            const buyCount = rows.filter(r => +r.dataset.buy > 0).length;
-            document.querySelector('[data-buy-count]').textContent = buyCount + ' xammal';
+            const rows = lines;
+            const render = () => {
+                tbody.innerHTML = rows.map((r, i) => {
+                    const d = r.dataset, buy = +d.buy;
+                    return `<tr${buy ? '' : ' class="is-muted"'}>
+                        <td>${d.name}</td>
+                        <td class="nowrap">${d.sex}</td>
+                        <td class="num">${fmt(d.need)} ${d.unit}</td>
+                        <td class="num">${fmt(d.fromSex)} ${d.unit}</td>
+                        <td class="num">${fmt(d.fromCentral)} ${d.unit}</td>
+                        <td class="num">${buy ? `<strong>${fmt(buy)} ${d.unit}</strong>` : '<span class="badge badge-green">Anbarda var</span>'}</td>
+                        <td>${buy ? `<input type="date" name="needBy_${i}" required aria-label="Nə vaxt lazımdır: ${d.name}">` : '<span class="muted">—</span>'}</td>
+                    </tr>`;
+                }).join('');
+            };
 
-            tbody.innerHTML = rows.map((r, i) => {
-                const d = r.dataset, buy = +d.buy;
-                return `<tr${buy ? '' : ' class="is-muted"'}>
-                    <td>${d.name}</td>
-                    <td class="nowrap">${d.sex}</td>
-                    <td class="num">${fmt(d.qty)} ${d.unit}</td>
-                    <td class="num">${fmt(d.real)} ${d.unit}</td>
-                    <td class="num">${fmt(d.reserve)} ${d.unit}</td>
-                    <td class="num">${buy ? `<strong>${fmt(buy)} ${d.unit}</strong>` : '<span class="badge badge-green">Anbarda var</span>'}</td>
-                    <td>${buy ? `<input type="date" name="needBy_${i}" required aria-label="Nə vaxt lazımdır: ${d.name}">` : '<span class="muted">—</span>'}</td>
-                </tr>`;
-            }).join('');
-
-            openBtn.addEventListener('click', () => dialog.showModal());
+            openBtn.addEventListener('click', () => { render(); dialog.showModal(); });
             dialog.querySelectorAll('[data-close-purchase]').forEach(b => b.addEventListener('click', () => dialog.close()));
             form.addEventListener('submit', event => {
                 event.preventDefault();
                 dialog.close();
-                sent.textContent = `${buyCount} xammal satınalmaya göndərildi. Satınalma mütəxəssisi cavab verəndə burada görünəcək.`;
+                sent.textContent = `${rows.filter(r => +r.dataset.buy > 0).length} xammal satınalmaya göndərildi. Satınalma mütəxəssisi cavab verəndə burada görünəcək.`;
                 sent.hidden = false;
                 openBtn.textContent = 'Göndərildi ✓';
                 openBtn.disabled = true;
