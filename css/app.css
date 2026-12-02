@@ -192,6 +192,7 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .flash { width: calc(100% - 72px); max-width: 1108px; margin: 24px auto -16px; padding: 11px 16px; border-radius: var(--radius-small); }
 .flash-error { background: var(--red-soft); color: var(--red); }
 .flash-success { background: var(--green-soft); color: var(--green); }
+.flash-info { background: var(--yellow-soft); color: var(--yellow); }
 
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 4px; }
 .page-head p { color: var(--muted); margin-top: 8px; max-width: 64ch; }
@@ -583,6 +584,8 @@ fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 7px; align-cont
 legend { padding: 0 0 8px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
 
 .input-price { width: 110px; text-align: right; }
+.input-stock { width: 84px; text-align: right; }
+.stock-was { display: block; color: var(--faint); font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .table td.actions:has(.inline-form) { min-width: 210px; white-space: normal; }
 .inline-form { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; }
 .inline-form input:not([type=checkbox]) { width: 150px; padding: 5px 10px; }
