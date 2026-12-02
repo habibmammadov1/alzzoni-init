@@ -57,7 +57,7 @@
             <button class="link-btn" type="button" data-add-el>+ Əlavə element</button>
         </div>`;
 
-    // Elementin forması: kvadratda hər tərəf üçün checkbox, dairədə 2 ölçü, qalanlarında 1 ümumi ölçü.
+    // Elementin forması: kvadratda hər tərəf üçün checkbox, dairədə radius, qalanlarında 1 ümumi ölçü.
     const SHAPES = [
         ['kvadrat', 'Kvadrat'],
         ['daire', 'Dairə'],
@@ -70,7 +70,7 @@
     const shapeFields = shape => ({
         kvadrat: `<div class="el-sides">${SIDES.map(([k, t]) =>
             `<label class="el-side"><input type="checkbox" data-side="${k}" checked> ${t}</label>`).join('')}</div>`,
-        daire: sizeBox('data-d1', 'Ø 1', 'Diametr 1') + sizeBox('data-d2', 'Ø 2', 'Diametr 2')
+        daire: sizeBox('data-r', 'Radius', 'Radius')
     }[shape] || sizeBox('data-el-size', 'Ümumi ölçü', 'Ümumi ölçü'));
 
     const elementRow = (type = '', shape = 'kvadrat') => `
@@ -98,9 +98,9 @@
             how = on.length ? on.map(([, t, d]) => `${t} ${dims[d]}`).join(' + ') : 'Tərəf seçilməyib';
             if (!dims.en && !dims.uzun) how = 'En və uzun xammal sətrindən götürülür';
         } else if (shape === 'daire') {
-            const a = num('[data-d1]'), b = num('[data-d2]') || a;
-            mm = Math.PI * (a + b) / 2;
-            how = `π × (${a} + ${b}) / 2`;
+            const r = num('[data-r]');
+            mm = 2 * Math.PI * r;
+            how = `2 × π × ${r}`;
         } else {
             mm = num('[data-el-size]');
             how = `${mm}`;
