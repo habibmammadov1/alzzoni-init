@@ -97,6 +97,35 @@
         <a href="#requests" class="status-tile tile-yellow"><strong>3</strong><span>Cavab gözləyir</span></a><a href="#ordered" class="status-tile tile-blue"><strong>2</strong><span>Alınacaq</span></a><a href="purchasing-review.html#refused" class="status-tile tile-red"><strong>1</strong><span>İmtina</span></a><a href="#received" class="status-tile tile-green"><strong>2</strong><span>Anbara mədaxil edildi</span></a>
     </section>
 
+    <div class="list-tools" data-pur-filters>
+        <input type="search" class="tool-search" placeholder="Axtar…" aria-label="Nömrə, sifariş, xammal və ya təchizatçı axtar" data-f="q">
+        <div class="tool-pills">
+            <details class="pill-pop" data-pick="status">
+                <summary class="pill" data-label="Vəziyyət">Vəziyyət</summary>
+                <div class="pop-panel pop-list" data-options></div>
+                <input type="hidden" data-f="status">
+            </details>
+            <details class="pill-pop" data-pick="order">
+                <summary class="pill" data-label="Sifariş">Sifariş</summary>
+                <div class="pop-panel pop-list" data-options></div>
+                <input type="hidden" data-f="order">
+            </details>
+            <details class="pill-pop" data-date-pop>
+                <summary class="pill" data-label="Lazım olan tarix">Lazım olan tarix</summary>
+                <div class="pop-panel">
+                    <div class="pop-presets">
+                        <button type="button" data-preset="0">Bu gün</button>
+                        <button type="button" data-preset="7">Növbəti 7 gün</button>
+                        <button type="button" data-preset="30">Növbəti 30 gün</button>
+                    </div>
+                    <label>Başlanğıc <input type="date" data-f="from"></label>
+                    <label>Son <input type="date" data-f="to"></label>
+                </div>
+            </details>
+        </div>
+        <span class="tool-meta"><span data-f-count></span><button type="button" class="link-btn" data-f-reset hidden>Təmizlə</button></span>
+    </div>
+
     <section class="card" id="requests">
         <div class="card-head">
             <h2>Cavab gözləyən tələblər</h2>
@@ -656,6 +685,129 @@
                 renderLog(row);
                 cd.close();
             });
+        })();
+    </script>
+    <script>
+        // Satınalma filtri: axtarış, vəziyyət, sifariş və lazım olan tarix üzrə bütün cədvəllərdə.
+        (() => {
+            const box = document.querySelector('[data-pur-filters]');
+            const count = box.querySelector('[data-f-count]');
+            const reset = box.querySelector('[data-f-reset]');
+            const pops = [...box.querySelectorAll('.pill-pop')];
+            const f = k => box.querySelector(`[data-f="${k}"]`);
+            const keys = ['q', 'status', 'order', 'from', 'to'];
+            const toIso = t => t.split('.').reverse().join('-');
+            const short = iso => iso.split('-').reverse().slice(0, 2).join('.');
+            const SECTIONS = ['requests', 'general', 'ordered', 'received'];
+            const STATUSES = ['Cavab gözləyir', 'Alınacaq', 'Gec gələcək', 'Qəbul edilib', 'İmtina', 'Ləğv edilib'];
+
+            const cellOf = (tr, names) => {
+                const ths = [...tr.closest('table').querySelectorAll('thead th')];
+                const i = ths.findIndex(th => names.includes(th.textContent.trim()));
+                return i < 0 ? null : tr.cells[i];
+            };
+            const rowsOf = sec => [...document.querySelectorAll(`#${sec} tbody tr`)].filter(tr => !tr.matches('[data-pur-empty]'));
+            const info = (tr, sec) => {
+                const t = tr.textContent;
+                let status = 'Cavab gözləyir';
+                if (sec === 'received' || t.includes('Anbara mədaxil')) status = 'Qəbul edilib';
+                else if (tr.classList.contains('is-cancelled')) status = 'Ləğv edilib';
+                else if (t.includes('İmtina ·')) status = 'İmtina';
+                else if (sec === 'ordered' || tr.querySelector('.answer-done')) status = 'Alınacaq';
+                const late = !!tr.querySelector('[data-late-badge].badge-red');
+                const orderCell = cellOf(tr, ['Sifariş']);
+                const order = orderCell ? orderCell.textContent.trim() : 'Ümumişlək';
+                const needCell = cellOf(tr, ['Nə vaxt lazımdır', 'Lazımdır', 'Qəbul tarixi']);
+                const date = tr.dataset.need || (needCell ? toIso(needCell.childNodes[0].textContent.trim()) : '');
+                return { status, late, order, date, text: t.replace(/\s+/g, ' ').toLocaleLowerCase('az') };
+            };
+
+            const orders = () => [...new Set(SECTIONS.flatMap(sec => rowsOf(sec).map(tr => info(tr, sec).order)))]
+                .sort((a, b) => a === 'Ümumişlək' ? 1 : b === 'Ümumişlək' ? -1 : a.localeCompare(b));
+            const fill = () => box.querySelectorAll('[data-pick]').forEach(pop => {
+                const list = pop.dataset.pick === 'status' ? STATUSES : orders();
+                pop.querySelector('[data-options]').innerHTML = ['', ...list].map(v =>
+                    `<button type="button" data-value="${v}">${v || 'Hamısı'}</button>`).join('');
+            });
+
+            const setLabel = (pop, text) => {
+                const sum = pop.querySelector('summary');
+                sum.textContent = text || sum.dataset.label;
+                sum.classList.toggle('is-set', !!text);
+            };
+            const apply = () => {
+                const v = Object.fromEntries(keys.map(k => [k, f(k).value.trim()]));
+                const q = v.q.toLocaleLowerCase('az');
+                let shown = 0;
+                SECTIONS.forEach(sec => {
+                    const section = document.getElementById(sec);
+                    let any = 0;
+                    rowsOf(sec).forEach(tr => {
+                        const d = info(tr, sec);
+                        const okStatus = !v.status || (v.status === 'Gec gələcək' ? d.late && d.status === 'Alınacaq' : d.status === v.status);
+                        const ok = (!q || d.text.includes(q)) && okStatus && (!v.order || d.order === v.order) &&
+                            (!v.from || (d.date && d.date >= v.from)) && (!v.to || (d.date && d.date <= v.to));
+                        tr.hidden = !ok;
+                        any += ok;
+                    });
+                    shown += any;
+                    const body = section.querySelector('tbody');
+                    let empty = body.querySelector('[data-pur-empty]');
+                    if (!any && !empty) {
+                        const cols = section.querySelectorAll('thead th').length;
+                        body.insertAdjacentHTML('beforeend', `<tr data-pur-empty><td colspan="${cols}" class="empty">Filtrə uyğun tələb yoxdur.</td></tr>`);
+                    } else if (any && empty) empty.remove();
+                });
+                const active = keys.some(k => v[k]);
+                count.textContent = active ? `${shown} nəticə` : '';
+                reset.hidden = !active;
+                box.querySelectorAll('[data-pick]').forEach(pop => {
+                    const val = v[pop.dataset.pick];
+                    setLabel(pop, val);
+                    pop.querySelectorAll('[data-value]').forEach(b => b.classList.toggle('is-selected', b.dataset.value === val));
+                });
+                const a = v.from, b = v.to;
+                setLabel(box.querySelector('[data-date-pop]'),
+                    a && b ? (a === b ? short(a) : `${short(a)} – ${short(b)}`) : a ? `${short(a)}-dən` : b ? `${short(b)}-dək` : '');
+                const qs = new URLSearchParams(Object.entries(v).filter(([, x]) => x)).toString();
+                history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + location.hash);
+            };
+
+            fill();
+            const params = new URLSearchParams(location.search);
+            keys.forEach(k => { if (params.has(k)) f(k).value = params.get(k); });
+
+            box.addEventListener('click', e => {
+                const opt = e.target.closest('[data-value]');
+                if (opt) {
+                    const pop = opt.closest('[data-pick]');
+                    f(pop.dataset.pick).value = opt.dataset.value;
+                    pop.open = false;
+                    apply();
+                }
+                const preset = e.target.closest('[data-preset]');
+                if (preset) {
+                    const iso = d => d.toLocaleDateString('sv');
+                    const from = new Date(), to = new Date();
+                    to.setDate(from.getDate() + Number(preset.dataset.preset));
+                    f('from').value = iso(from);
+                    f('to').value = iso(to);
+                    preset.closest('details').open = false;
+                    apply();
+                }
+            });
+            pops.forEach(p => p.addEventListener('toggle', () => {
+                if (!p.open) return;
+                if (p.dataset.pick === 'order') { fill(); apply(); p.open = true; }
+                pops.forEach(o => o !== p && (o.open = false));
+            }));
+            document.addEventListener('click', e => pops.forEach(p => { if (p.open && !p.contains(e.target)) p.open = false; }));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') pops.forEach(p => p.open = false); });
+            box.addEventListener('input', apply);
+            reset.addEventListener('click', () => { keys.forEach(k => f(k).value = ''); apply(); });
+            // Cavab, redaktə, ləğv və yeni ümumişlək tələbdən sonra filtr yenidən tətbiq olunur.
+            document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => setTimeout(apply)));
+            apply();
         })();
     </script>
 </main>
