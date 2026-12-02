@@ -537,9 +537,14 @@ small.muted { display: block; font-weight: 400; }
 .icon-btn { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--faint); font-size: 18px; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }
 .icon-btn:hover { background: var(--hover); color: var(--ink); }
 .mat-extras { display: grid; gap: 6px; justify-items: start; }
-.mat-extras-list { display: grid; gap: 6px; width: 100%; max-width: 420px; }
+.mat-extras-list { display: grid; gap: 6px; width: 100%; max-width: 760px; }
 .mat-extras-list:empty { display: none; }
-.mat-el { display: grid; grid-template-columns: minmax(0, 1fr) 110px 28px; gap: 8px; align-items: center; }
+.mat-el { display: grid; grid-template-columns: minmax(150px, 1fr) 130px minmax(240px, 1.4fr) 72px 28px; gap: 8px; align-items: center; }
+.el-fields { display: flex; gap: 8px; min-width: 0; }
+.el-fields .mat-el-size { flex: 1; min-width: 0; }
+.el-sides { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.el-side { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 400; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.el-len { color: var(--ink); font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: help; }
 .mat-el-size { position: relative; display: block; }
 .mat-el-size input { padding-right: 38px; }
 .mat-el-size span { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); color: var(--faint); font-size: 12px; font-weight: 400; pointer-events: none; }
@@ -830,6 +835,10 @@ a.or-id:hover { color: var(--ink); text-decoration: underline; text-underline-of
     .mat-row .combo { grid-column: span 2; }
     .sex-panels { padding: 16px; }
     .mat-row input.is-off { display: none; }
+    .mat-el { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+    .mat-el .el-fields { grid-column: 1 / 3; grid-row: 2; }
+    .mat-el .el-len { grid-column: 3; grid-row: 1; }
+    .mat-el [data-remove-el] { grid-column: 3; grid-row: 2; }
     .mat-extras { padding-left: 0; }
     .pi { padding: 12px; }
     .pi-head { flex-wrap: wrap; }

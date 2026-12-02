@@ -57,15 +57,60 @@
             <button class="link-btn" type="button" data-add-el>+ Əlavə element</button>
         </div>`;
 
-    const elementRow = (type = '', size = '') => `
-        <div class="mat-el" data-el>
+    // Elementin forması: kvadratda hər tərəf üçün checkbox, dairədə 2 ölçü, qalanlarında 1 ümumi ölçü.
+    const SHAPES = [
+        ['kvadrat', 'Kvadrat'],
+        ['daire', 'Dairə'],
+        ['trapes', 'Trapes'],
+        ['diger', 'Başqa forma']
+    ];
+    const SIDES = [['ust', 'Üst', 'en'], ['alt', 'Alt', 'en'], ['sol', 'Sol', 'uzun'], ['sag', 'Sağ', 'uzun']];
+    const sizeBox = (attr, placeholder, label) =>
+        `<label class="mat-el-size"><input type="number" min="0" step="0.1" ${attr} placeholder="${placeholder}" aria-label="${label} (mm)"><span>mm</span></label>`;
+    const shapeFields = shape => ({
+        kvadrat: `<div class="el-sides">${SIDES.map(([k, t]) =>
+            `<label class="el-side"><input type="checkbox" data-side="${k}" checked> ${t}</label>`).join('')}</div>`,
+        daire: sizeBox('data-d1', 'Ø 1', 'Diametr 1') + sizeBox('data-d2', 'Ø 2', 'Diametr 2')
+    }[shape] || sizeBox('data-el-size', 'Ümumi ölçü', 'Ümumi ölçü'));
+
+    const elementRow = (type = '', shape = 'kvadrat') => `
+        <div class="mat-el" data-el data-shape="${shape}">
             <select data-el-type aria-label="Əlavə element">
                 <option value="">Element seçin</option>
                 ${options(ELEMENTS, type)}
             </select>
-            <label class="mat-el-size"><input type="number" min="0" step="0.1" data-el-size value="${size}" placeholder="Ölçü" aria-label="Ölçü (mm)"><span>mm</span></label>
+            <select data-el-shape aria-label="Forma">${options(SHAPES, shape)}</select>
+            <div class="el-fields" data-el-fields>${shapeFields(shape)}</div>
+            <strong class="el-len" data-el-len>—</strong>
             <button class="icon-btn" type="button" data-remove-el aria-label="Elementi sil" title="Sil">×</button>
         </div>`;
+
+    function computeEl(el) {
+        const line = el.closest('[data-line]');
+        const num = sel => +(el.querySelector(sel)?.value) || 0;
+        const say = +line.querySelector('[data-say]').value || 1;
+        const shape = el.dataset.shape;
+        let mm = 0, how = '';
+        if (shape === 'kvadrat') {
+            const dims = { en: +line.querySelector('[data-en]').value || 0, uzun: +line.querySelector('[data-uzun]').value || 0 };
+            const on = SIDES.filter(([k]) => el.querySelector(`[data-side="${k}"]`).checked);
+            mm = on.reduce((sum, [, , d]) => sum + dims[d], 0);
+            how = on.length ? on.map(([, t, d]) => `${t} ${dims[d]}`).join(' + ') : 'Tərəf seçilməyib';
+            if (!dims.en && !dims.uzun) how = 'En və uzun xammal sətrindən götürülür';
+        } else if (shape === 'daire') {
+            const a = num('[data-d1]'), b = num('[data-d2]') || a;
+            mm = Math.PI * (a + b) / 2;
+            how = `π × (${a} + ${b}) / 2`;
+        } else {
+            mm = num('[data-el-size]');
+            how = `${mm}`;
+        }
+        const out = el.querySelector('[data-el-len]');
+        const m = mm / 1000 * say;
+        out.textContent = m ? `${fmt(m)} m` : '—';
+        out.title = m ? `${how} mm × ${say} = ${fmt(m)} m` : how;
+    }
+    const computeEls = line => line.querySelectorAll('[data-el]').forEach(computeEl);
 
     function compute(line) {
         const material = byCode[line.querySelector('[data-mat]').value];
@@ -228,10 +273,11 @@
             line.querySelector('[data-en]').value = init.en ?? '';
             line.querySelector('[data-uzun]').value = init.uzun ?? '';
             line.querySelector('[data-say]').value = init.say ?? '';
-            line.querySelector('[data-els]').innerHTML = (init.el || []).map(([t, z]) => elementRow(t, z)).join('');
+            line.querySelector('[data-els]').innerHTML = (init.el || []).map(([t, sh]) => elementRow(t, sh)).join('');
             line.querySelector('[data-loss]').checked = init.loss !== false;
         }
         compute(line);
+        computeEls(line);
         return line;
     }
 
@@ -291,6 +337,7 @@
             if (addEl) {
                 const list = addEl.closest('[data-line]').querySelector('[data-els]');
                 list.insertAdjacentHTML('beforeend', elementRow());
+                computeEl(list.lastElementChild);
                 list.lastElementChild.querySelector('select').focus();
                 return;
             }
@@ -308,15 +355,28 @@
 
         card.addEventListener('change', event => {
             const line = event.target.closest('[data-line]');
-            if (!line || event.target.closest('[data-el]')) return;
+            const el = event.target.closest('[data-el]');
+            if (el) {
+                if (event.target.matches('[data-el-shape]')) {
+                    el.dataset.shape = event.target.value;
+                    el.querySelector('[data-el-fields]').innerHTML = shapeFields(event.target.value);
+                }
+                computeEl(el);
+                return;
+            }
+            if (!line) return;
             compute(line);
+            computeEls(line);
             updateTotals();
         });
 
         card.addEventListener('input', event => {
             const line = event.target.closest('[data-line]');
-            if (!line || !event.target.matches('input[type=number]') || event.target.matches('[data-el-size]')) return;
+            if (!line || !event.target.matches('input[type=number]')) return;
+            const el = event.target.closest('[data-el]');
+            if (el) { computeEl(el); return; }
             compute(line);
+            computeEls(line);
             updateTotals();
         });
     });
