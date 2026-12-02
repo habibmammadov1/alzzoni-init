@@ -122,9 +122,26 @@
                 </table>
             </div>
             <aside class="sex-side">
-                <div>
-                    <h3>Anbardan verilən xammal</h3>
-                    <ul class="mat-list"><li><span>Metal profil</span><span class="muted">6 m</span></li><li><span>Boya (poliuretan)</span><span class="muted">0,5 kq</span></li></ul>
+                <div class="use-box" data-use="done">
+                    <h3>Xammal: plan və istifadə</h3>
+                    <table class="use-table">
+                        <thead><tr><th>Xammal</th><th class="num">Plan</th><th class="num">İstifadə</th><th class="num">Fərq</th></tr></thead>
+                        <tbody>
+                        <tr data-plan="6" data-unit="m" data-used-fixed="5.5">
+                            <td>Metal profil</td>
+                            <td class="num nowrap">6 m</td>
+                            <td class="num">5,5 m</td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        <tr data-plan="0.5" data-unit="kq" data-used-fixed="0.5">
+                            <td>Boya (poliuretan)</td>
+                            <td class="num nowrap">0,5 kq</td>
+                            <td class="num">0,5 kq</td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="use-sum" data-use-sum></p>
                 </div>
                 <label>Ümumi qeyd <textarea rows="3" data-note placeholder="Bu sifariş üzrə sexin qeydi">Ayaqlar hazırdır, Sex 2-yə xəbər verildi.</textarea></label>
                 <div class="note-actions"><button class="btn btn-small" type="button" data-save-note>Qeydi saxla</button><span class="muted" data-saved hidden>Yadda saxlanıldı</span></div>
@@ -155,9 +172,26 @@
                 </table>
             </div>
             <aside class="sex-side">
-                <div>
-                    <h3>Anbardan verilən xammal</h3>
-                    <ul class="mat-list"><li><span>Metal profil</span><span class="muted">120 m</span></li><li><span>Metal ayaq dəsti</span><span class="muted">30 dəst</span></li></ul>
+                <div class="use-box" data-use="active">
+                    <h3>Xammal: plan və istifadə</h3>
+                    <table class="use-table">
+                        <thead><tr><th>Xammal</th><th class="num">Plan</th><th class="num">İstifadə</th><th class="num">Fərq</th></tr></thead>
+                        <tbody>
+                        <tr data-plan="120" data-unit="m">
+                            <td>Metal profil</td>
+                            <td class="num nowrap">120 m</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="84" data-used placeholder="—" aria-label="İstifadə olunan: Metal profil"><span>m</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        <tr data-plan="30" data-unit="dəst">
+                            <td>Metal ayaq dəsti</td>
+                            <td class="num nowrap">30 dəst</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="21" data-used placeholder="—" aria-label="İstifadə olunan: Metal ayaq dəsti"><span>dəst</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="use-sum" data-use-sum></p>
                 </div>
                 <label>Ümumi qeyd <textarea rows="3" data-note placeholder="Bu sifariş üzrə sexin qeydi">30 dəstdən 22-si hazırdır.</textarea></label>
                 <div class="note-actions"><button class="btn btn-small" type="button" data-save-note>Qeydi saxla</button><span class="muted" data-saved hidden>Yadda saxlanıldı</span></div>
@@ -187,6 +221,7 @@
             });
         })();
     </script>
+    <script src="js/sex-materials.js"></script>
 </main>
     </div>
 </div>

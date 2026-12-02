@@ -128,9 +128,26 @@
                 </table>
             </div>
             <aside class="sex-side">
-                <div>
-                    <h3>Anbardan verilən xammal</h3>
-                    <ul class="mat-list"><li><span>Laminat lövhə 18 mm</span><span class="muted">9 ədəd</span></li><li><span>Menteşə</span><span class="muted">14 ədəd</span></li></ul>
+                <div class="use-box" data-use="active">
+                    <h3>Xammal: plan və istifadə</h3>
+                    <table class="use-table">
+                        <thead><tr><th>Xammal</th><th class="num">Plan</th><th class="num">İstifadə</th><th class="num">Fərq</th></tr></thead>
+                        <tbody>
+                        <tr data-plan="9" data-unit="ədəd">
+                            <td>Laminat lövhə 18 mm</td>
+                            <td class="num nowrap">9 ədəd</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="8" data-used placeholder="—" aria-label="İstifadə olunan: Laminat lövhə 18 mm"><span>ədəd</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        <tr data-plan="14" data-unit="ədəd">
+                            <td>Menteşə</td>
+                            <td class="num nowrap">14 ədəd</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="" data-used placeholder="—" aria-label="İstifadə olunan: Menteşə"><span>ədəd</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="use-sum" data-use-sum></p>
                 </div>
                 <label>Ümumi qeyd <textarea rows="3" data-note placeholder="Bu sifariş üzrə sexin qeydi"></textarea></label>
                 <div class="note-actions"><button class="btn btn-small" type="button" data-save-note>Qeydi saxla</button><span class="muted" data-saved hidden>Yadda saxlanıldı</span></div>
@@ -167,9 +184,20 @@
                 </table>
             </div>
             <aside class="sex-side">
-                <div>
-                    <h3>Anbardan verilən xammal</h3>
-                    <ul class="mat-list"><li><span>Laminat lövhə 18 mm</span><span class="muted">30 ədəd</span></li></ul>
+                <div class="use-box" data-use="active">
+                    <h3>Xammal: plan və istifadə</h3>
+                    <table class="use-table">
+                        <thead><tr><th>Xammal</th><th class="num">Plan</th><th class="num">İstifadə</th><th class="num">Fərq</th></tr></thead>
+                        <tbody>
+                        <tr data-plan="30" data-unit="ədəd">
+                            <td>Laminat lövhə 18 mm</td>
+                            <td class="num nowrap">30 ədəd</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="30" data-used placeholder="—" aria-label="İstifadə olunan: Laminat lövhə 18 mm"><span>ədəd</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="use-sum" data-use-sum></p>
                 </div>
                 <label>Ümumi qeyd <textarea rows="3" data-note placeholder="Bu sifariş üzrə sexin qeydi"></textarea></label>
                 <div class="note-actions"><button class="btn btn-small" type="button" data-save-note>Qeydi saxla</button><span class="muted" data-saved hidden>Yadda saxlanıldı</span></div>
@@ -199,6 +227,7 @@
             });
         })();
     </script>
+    <script src="js/sex-materials.js"></script>
 </main>
     </div>
 </div>
