@@ -888,3 +888,14 @@ a.or-id:hover { color: var(--ink); text-decoration: underline; text-underline-of
     .contact-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
     .contact-head { display: none; }
 }
+
+/* Hesabat ixracı */
+.export-btns { display: inline-flex; gap: 6px; }
+.head-actions .btn + .btn { margin-left: 0; }
+.btn-icon { width: 14px; height: 14px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+.pdf-sheet { display: grid; gap: 16px; width: 100%; max-width: none; box-sizing: border-box; margin: 0; padding: 0 20px 0 0; background: #fff; color: var(--ink); }
+.pdf-sheet .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pdf-sheet .page-head { align-items: flex-start; }
+.pdf-sheet .card { box-shadow: none; animation: none; }
+.pdf-sheet .table-wrap { overflow: visible; }
+.pdf-stamp { margin: 0; color: var(--faint); font-size: 11px; letter-spacing: .08em; }
