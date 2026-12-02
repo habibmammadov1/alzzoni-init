@@ -632,7 +632,7 @@ legend { padding: 0 0 8px; font-size: 13.5px; font-weight: 500; color: var(--ink
 .seg-tabs label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
 .seg-tabs input { position: absolute; opacity: 0; pointer-events: none; }
 .order-list { display: grid; }
-.order-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px 84px auto; align-items: center; gap: 20px; padding: 14px 20px; border-top: 1px solid var(--line); transition: background-color .15s; }
+.order-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px 120px 84px auto; align-items: center; gap: 20px; padding: 14px 20px; border-top: 1px solid var(--line); transition: background-color .15s; }
 .order-row:first-child { border-top: 0; }
 .order-row[hidden] { display: none; }
 .order-row[data-href] { cursor: pointer; }
@@ -647,6 +647,9 @@ a.or-id:hover { color: var(--ink); text-decoration: underline; text-underline-of
 .or-status { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; font-weight: 500; white-space: nowrap; }
 .or-status::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .st-blue { color: var(--blue); } .st-green { color: var(--green); } .st-yellow { color: var(--yellow); } .st-purple { color: var(--purple); } .st-red { color: var(--red); }
+.or-delay { font-size: 12.5px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.or-delay.dl-ok { color: var(--muted); font-weight: 400; }
+.or-delay.dl-none { color: var(--faint); font-weight: 400; }
 .or-date { color: var(--faint); font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; }
 .or-actions { display: flex; justify-content: flex-end; gap: 6px; }
 .or-sum { color: var(--ink); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -667,6 +670,7 @@ a.or-id:hover { color: var(--ink); text-decoration: underline; text-underline-of
     .or-actions { grid-column: 1 / -1; justify-content: flex-start; padding-top: 4px; }
     .or-status { grid-column: 1; grid-row: 2; }
     .or-date { grid-column: 2; grid-row: 2; }
+    .or-delay { grid-column: 1; grid-row: 3; }
     .or-customer, .or-sub { white-space: normal; }
     .order-row.is-static .or-sum { grid-column: 1; grid-row: 2; }
 }
