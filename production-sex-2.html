@@ -128,9 +128,32 @@
                 </table>
             </div>
             <aside class="sex-side">
-                <div>
-                    <h3>Anbardan verilən xammal</h3>
-                    <ul class="mat-list"><li><span>Divan karkası</span><span class="muted">2 ədəd</span></li><li><span>Sünger 40 dns</span><span class="muted">12 m²</span></li><li><span>Mebel parçası</span><span class="muted">18 m</span></li></ul>
+                <div class="use-box" data-use="active">
+                    <h3>Xammal: plan və istifadə</h3>
+                    <table class="use-table">
+                        <thead><tr><th>Xammal</th><th class="num">Plan</th><th class="num">İstifadə</th><th class="num">Fərq</th></tr></thead>
+                        <tbody>
+                        <tr data-plan="2" data-unit="ədəd">
+                            <td>Divan karkası</td>
+                            <td class="num nowrap">2 ədəd</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="2" data-used placeholder="—" aria-label="İstifadə olunan: Divan karkası"><span>ədəd</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        <tr data-plan="12" data-unit="m²">
+                            <td>Sünger 40 dns</td>
+                            <td class="num nowrap">12 m²</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="12.5" data-used placeholder="—" aria-label="İstifadə olunan: Sünger 40 dns"><span>m²</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        <tr data-plan="18" data-unit="m">
+                            <td>Mebel parçası</td>
+                            <td class="num nowrap">18 m</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="17" data-used placeholder="—" aria-label="İstifadə olunan: Mebel parçası"><span>m</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="use-sum" data-use-sum></p>
                 </div>
                 <label>Ümumi qeyd <textarea rows="3" data-note placeholder="Bu sifariş üzrə sexin qeydi"></textarea></label>
                 <div class="note-actions"><button class="btn btn-small" type="button" data-save-note>Qeydi saxla</button><span class="muted" data-saved hidden>Yadda saxlanıldı</span></div>
@@ -167,9 +190,26 @@
                 </table>
             </div>
             <aside class="sex-side">
-                <div>
-                    <h3>Anbardan verilən xammal</h3>
-                    <ul class="mat-list"><li><span>Sünger 40 dns</span><span class="muted">5 m²</span></li><li><span>Mebel parçası</span><span class="muted">8 m</span></li></ul>
+                <div class="use-box" data-use="active">
+                    <h3>Xammal: plan və istifadə</h3>
+                    <table class="use-table">
+                        <thead><tr><th>Xammal</th><th class="num">Plan</th><th class="num">İstifadə</th><th class="num">Fərq</th></tr></thead>
+                        <tbody>
+                        <tr data-plan="5" data-unit="m²">
+                            <td>Sünger 40 dns</td>
+                            <td class="num nowrap">5 m²</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="" data-used placeholder="—" aria-label="İstifadə olunan: Sünger 40 dns"><span>m²</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        <tr data-plan="8" data-unit="m">
+                            <td>Mebel parçası</td>
+                            <td class="num nowrap">8 m</td>
+                            <td class="num"><span class="qty-unit use-input"><input type="number" min="0" step="any" value="" data-used placeholder="—" aria-label="İstifadə olunan: Mebel parçası"><span>m</span></span></td>
+                            <td class="num nowrap" data-diff></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="use-sum" data-use-sum></p>
                 </div>
                 <label>Ümumi qeyd <textarea rows="3" data-note placeholder="Bu sifariş üzrə sexin qeydi">Parça rəngi müştəri ilə razılaşdırılıb.</textarea></label>
                 <div class="note-actions"><button class="btn btn-small" type="button" data-save-note>Qeydi saxla</button><span class="muted" data-saved hidden>Yadda saxlanıldı</span></div>
@@ -199,6 +239,7 @@
             });
         })();
     </script>
+    <script src="js/sex-materials.js"></script>
 </main>
     </div>
 </div>
