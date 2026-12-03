@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "alzoni-design",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4321", "--directory", "C:\\Users\\User\\Documents\\GitHub\\alzzoni-init"],
+      "port": 4321,
+      "autoPort": false
+    }
+  ]
+}
