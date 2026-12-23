@@ -1,0 +1,437 @@
+{
+ "approval-SF-2026-0009": {
+  "title": "Təsdiq · Alzoni ERP",
+  "menu": "/approval"
+ },
+ "approval-refused": {
+  "title": "İmtina olunan sifarişlər · Alzoni ERP",
+  "menu": "/approval",
+  "scripts": [
+   "page-approval-refused"
+  ]
+ },
+ "approval": {
+  "title": "Müştəri və menecer təsdiqi · Alzoni ERP",
+  "menu": "/approval"
+ },
+ "costing-SF-2026-0005": {
+  "title": "Kalkulyasiya · Alzoni ERP",
+  "menu": "",
+  "scripts": [
+   "page-costing"
+  ]
+ },
+ "costing-SF-2026-0009": {
+  "title": "Kalkulyasiya · Alzoni ERP",
+  "menu": "",
+  "scripts": [
+   "page-costing"
+  ]
+ },
+ "customer-1": {
+  "title": "Bakı Mebel MMC · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-2": {
+  "title": "Xəzər Otel · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-3": {
+  "title": "Ofis Evi MMC · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-4": {
+  "title": "Atrium Dizayn MMC · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-5": {
+  "title": "Mənzil Plus MMC · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-6": {
+  "title": "Gənclik Kafe · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-7": {
+  "title": "Ramil Məmmədov · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-8": {
+  "title": "Leyla Rzayeva · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-9": {
+  "title": "Tural Əhmədov · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customer-new": {
+  "title": "Yeni müştəri · Alzoni ERP",
+  "menu": "/customers",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "customers-fiziki": {
+  "title": "Müştərilər · Alzoni ERP",
+  "menu": "/customers"
+ },
+ "customers-huquqi": {
+  "title": "Müştərilər · Alzoni ERP",
+  "menu": "/customers"
+ },
+ "customers": {
+  "title": "Müştərilər · Alzoni ERP",
+  "menu": "/customers"
+ },
+ "design-SF-2026-0006": {
+  "title": "Dizayn · Alzoni ERP",
+  "menu": "",
+  "scripts": [
+   "design"
+  ]
+ },
+ "index": {
+  "title": "İş axını · Alzoni ERP",
+  "menu": "/",
+  "scripts": [
+   "page-index"
+  ]
+ },
+ "materials-hazir_mehsul": {
+  "title": "Material kartları · Alzoni ERP",
+  "menu": "/materials"
+ },
+ "materials-xammal": {
+  "title": "Material kartları · Alzoni ERP",
+  "menu": "/materials"
+ },
+ "materials-yarimfabrikat": {
+  "title": "Material kartları · Alzoni ERP",
+  "menu": "/materials"
+ },
+ "materials": {
+  "title": "Material kartları · Alzoni ERP",
+  "menu": "/materials"
+ },
+ "order-SF-2026-0001": {
+  "title": "SF-2026-0001 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0002-edit": {
+  "title": "SF-2026-0002 · Redaktə · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "order-SF-2026-0002": {
+  "title": "SF-2026-0002 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0003-edit": {
+  "title": "SF-2026-0003 · Redaktə · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "order-SF-2026-0003": {
+  "title": "SF-2026-0003 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0004-edit": {
+  "title": "SF-2026-0004 · Redaktə · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "order-SF-2026-0004": {
+  "title": "SF-2026-0004 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0005-edit": {
+  "title": "SF-2026-0005 · Redaktə · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "order-SF-2026-0005": {
+  "title": "SF-2026-0005 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0006-edit": {
+  "title": "SF-2026-0006 · Redaktə · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "order-SF-2026-0006": {
+  "title": "SF-2026-0006 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0007-edit": {
+  "title": "SF-2026-0007 · Redaktə · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "order-SF-2026-0007": {
+  "title": "SF-2026-0007 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0008": {
+  "title": "SF-2026-0008 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-SF-2026-0009-edit": {
+  "title": "SF-2026-0009 · Redaktə · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers"
+  ]
+ },
+ "order-SF-2026-0009": {
+  "title": "SF-2026-0009 · Alzoni ERP",
+  "menu": "/orders"
+ },
+ "order-new": {
+  "title": "Yeni sifariş · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "customers",
+   "page-order-new"
+  ]
+ },
+ "orders": {
+  "title": "Sifarişlər · Alzoni ERP",
+  "menu": "/orders",
+  "scripts": [
+   "page-orders"
+  ]
+ },
+ "production-sex-1": {
+  "title": "Sex 1 · Laminasiya (korpus) · Alzoni ERP",
+  "menu": "/production",
+  "scripts": [
+   "sex-materials",
+   "page-production-sex"
+  ]
+ },
+ "production-sex-2": {
+  "title": "Sex 2 · Yumşaq · Alzoni ERP",
+  "menu": "/production",
+  "scripts": [
+   "sex-materials",
+   "page-production-sex"
+  ]
+ },
+ "production-sex-3": {
+  "title": "Sex 3 · Çilingər sexi · Alzoni ERP",
+  "menu": "/production",
+  "scripts": [
+   "sex-materials",
+   "page-production-sex"
+  ]
+ },
+ "production-sex-4": {
+  "title": "Sex 4 · Boya sexi · Alzoni ERP",
+  "menu": "/production",
+  "scripts": [
+   "sex-materials",
+   "page-production-sex"
+  ]
+ },
+ "production": {
+  "title": "İstehsal · Alzoni ERP",
+  "menu": "/production",
+  "scripts": [
+   "production"
+  ]
+ },
+ "purchasing-review": {
+  "title": "Satınalma cavabları · Alzoni ERP",
+  "menu": "/purchasing",
+  "scripts": [
+   "page-purchasing-review"
+  ]
+ },
+ "purchasing": {
+  "title": "Satınalma · Alzoni ERP",
+  "menu": "/purchasing",
+  "scripts": [
+   "page-purchasing"
+  ]
+ },
+ "recipe-HM-001": {
+  "title": "Dolab 3 qapılı · Alzoni ERP",
+  "menu": "/recipes"
+ },
+ "recipe-HM-002": {
+  "title": "Yumşaq divan · Alzoni ERP",
+  "menu": "/recipes"
+ },
+ "recipe-HM-003": {
+  "title": "Metal ayaqlı stol · Alzoni ERP",
+  "menu": "/recipes"
+ },
+ "recipe-YF-001": {
+  "title": "Korpus paneli · Alzoni ERP",
+  "menu": "/recipes"
+ },
+ "recipe-YF-002": {
+  "title": "Divan karkası · Alzoni ERP",
+  "menu": "/recipes"
+ },
+ "recipe-YF-003": {
+  "title": "Metal ayaq dəsti · Alzoni ERP",
+  "menu": "/recipes"
+ },
+ "recipes": {
+  "title": "Reseptlər · Alzoni ERP",
+  "menu": "/recipes"
+ },
+ "report-SF-2025-0127": {
+  "title": "SF-2025-0127 hesabatı · Alzoni ERP",
+  "menu": "/reports",
+  "scripts": [
+   "report-export"
+  ]
+ },
+ "report-SF-2025-0131": {
+  "title": "SF-2025-0131 hesabatı · Alzoni ERP",
+  "menu": "/reports",
+  "scripts": [
+   "report-export"
+  ]
+ },
+ "report-SF-2025-0136": {
+  "title": "SF-2025-0136 hesabatı · Alzoni ERP",
+  "menu": "/reports",
+  "scripts": [
+   "report-export"
+  ]
+ },
+ "report-SF-2025-0139": {
+  "title": "SF-2025-0139 hesabatı · Alzoni ERP",
+  "menu": "/reports",
+  "scripts": [
+   "report-export"
+  ]
+ },
+ "report-SF-2025-0142": {
+  "title": "SF-2025-0142 hesabatı · Alzoni ERP",
+  "menu": "/reports",
+  "scripts": [
+   "report-export"
+  ]
+ },
+ "report-SF-2026-0001": {
+  "title": "SF-2026-0001 hesabatı · Alzoni ERP",
+  "menu": "/reports",
+  "scripts": [
+   "report-export"
+  ]
+ },
+ "reports": {
+  "title": "Hesabatlar · Alzoni ERP",
+  "menu": "/reports",
+  "scripts": [
+   "report-export",
+   "page-reports"
+  ]
+ },
+ "settings": {
+  "title": "Parametrlər · Alzoni ERP",
+  "menu": "/settings",
+  "narrow": true
+ },
+ "user-1": {
+  "title": "Valeh Ağayev · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-2": {
+  "title": "Mahir Aliyev · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-3": {
+  "title": "Nigar Həsənova · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-4": {
+  "title": "Rauf Quliyev · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-5": {
+  "title": "Aysel Kərimova · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-6": {
+  "title": "Elşən Musayev · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-7": {
+  "title": "Səbinə Abbasova · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-8": {
+  "title": "Vüqar İsmayılov · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-9": {
+  "title": "Orxan Babayev · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "user-new": {
+  "title": "Yeni istifadəçi · Alzoni ERP",
+  "menu": "/users",
+  "narrow": true
+ },
+ "users": {
+  "title": "İstifadəçilər · Alzoni ERP",
+  "menu": "/users"
+ },
+ "warehouse": {
+  "title": "Anbar · Alzoni ERP",
+  "menu": "/warehouse"
+ }
+}

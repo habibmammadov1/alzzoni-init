@@ -1,0 +1,93 @@
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Müştəri kartı</div>
+        <h1>Gənclik Kafe</h1>
+        <p>Hüquqi şəxs · VÖEN 1800890126</p>
+    </div>
+    <div class="head-actions">
+        <span class="btn is-disabled" title="Sifarişi olan müştəri silinə bilməz">Sil</span>
+        <a class="btn btn-primary" href="/order-new?customer=6">+ Yeni sifariş</a>
+    </div>
+</div>
+    <form class="stack" action="#" method="post" onsubmit="return false" data-customer-form>
+        <section class="card card-pad">
+            <h2>Əsas məlumatlar</h2>
+            <div class="segmented" role="radiogroup" aria-label="Şəxs növü">
+                <label><input type="radio" name="customerType" value="FIZIKI"> Fiziki şəxs</label>
+                <label><input type="radio" name="customerType" value="HUQUQI" checked> Hüquqi şəxs</label>
+            </div>
+            <div class="form-grid">
+                <label data-legal hidden>Şirkətin adı <input name="companyName" value="Gənclik Kafe" data-required></label>
+                <label data-legal hidden>VÖEN <input name="voen" inputmode="numeric" value="1800890126"></label>
+                <label data-person>Ad <input name="firstName" value="" data-required></label>
+                <label data-person>Soyad <input name="lastName" value="" data-required></label>
+                <label data-person>Telefon <input name="phone" type="tel" value="" data-required></label>
+                <label data-legal hidden>Ofis telefonu <input name="officePhone" type="tel" value="+994 50 410 00 06"></label>
+                <label>E-poçt <input name="email" type="email" value=""></label>
+                <label class="span-2">Ünvan <input name="address" value="Bakı, Nəsimi r., Atatürk pr. 30"></label>
+                <label class="span-2">Qeyd <textarea name="note" rows="2"></textarea></label>
+            </div>
+        </section>
+        <section class="card card-pad">
+            <div class="contacts" data-contacts>
+                <div class="section-head">
+                    <h2 data-contacts-title>Əlaqəli şəxslər</h2>
+                    <p data-contacts-hint></p>
+                </div>
+                <div class="contact-row contact-head" aria-hidden="true"><span>Ad Soyad</span><span>Vəzifə / münasibət</span><span>Telefon</span><span>E-poçt</span><span></span><span></span></div>
+                <div class="contact-list" data-contact-list>
+                    <div class="contact-row" data-contact-row>
+                        <input name="contactName" placeholder="Ad Soyad" aria-label="Ad Soyad" value="Fərid Məmmədli" required>
+                        <input name="contactRole" placeholder="Vəzifə / münasibət" aria-label="Vəzifə / münasibət" value="Sahibkar">
+                        <input name="contactPhone" type="tel" placeholder="Telefon" aria-label="Telefon" value="+994 50 410 00 06" required>
+                        <input name="contactEmail" type="email" placeholder="E-poçt" aria-label="E-poçt" value="">
+                        <label class="check contact-primary" title="Əsas əlaqəli şəxs"><input type="radio" name="primaryContact" checked> Əsas</label>
+                        <button type="button" class="btn btn-ghost btn-small" data-remove-contact aria-label="Əlaqəli şəxsi sil">✕</button>
+                    </div><div class="contact-row" data-contact-row>
+                        <input name="contactName" placeholder="Ad Soyad" aria-label="Ad Soyad" value="Lalə Həsənli" required>
+                        <input name="contactRole" placeholder="Vəzifə / münasibət" aria-label="Vəzifə / münasibət" value="Administrator">
+                        <input name="contactPhone" type="tel" placeholder="Telefon" aria-label="Telefon" value="+994 70 512 66 01" required>
+                        <input name="contactEmail" type="email" placeholder="E-poçt" aria-label="E-poçt" value="">
+                        <label class="check contact-primary" title="Əsas əlaqəli şəxs"><input type="radio" name="primaryContact"> Əsas</label>
+                        <button type="button" class="btn btn-ghost btn-small" data-remove-contact aria-label="Əlaqəli şəxsi sil">✕</button>
+                    </div>
+                </div>
+                <p class="note" data-contacts-empty hidden>Əlaqəli şəxs əlavə edilməyib.</p>
+                <button type="button" class="btn btn-small" data-add-contact>+ Əlaqəli şəxs əlavə et</button>
+                <template data-contact-template>
+                    <div class="contact-row" data-contact-row>
+                        <input name="contactName" placeholder="Ad Soyad" aria-label="Ad Soyad" value="" required>
+                        <input name="contactRole" placeholder="Vəzifə / münasibət" aria-label="Vəzifə / münasibət" value="">
+                        <input name="contactPhone" type="tel" placeholder="Telefon" aria-label="Telefon" value="" required>
+                        <input name="contactEmail" type="email" placeholder="E-poçt" aria-label="E-poçt" value="">
+                        <label class="check contact-primary" title="Əsas əlaqəli şəxs"><input type="radio" name="primaryContact"> Əsas</label>
+                        <button type="button" class="btn btn-ghost btn-small" data-remove-contact aria-label="Əlaqəli şəxsi sil">✕</button>
+                    </div>
+                </template>
+            </div>
+        </section>
+        <p class="flash flash-error inline-flash" role="alert" data-form-error hidden></p>
+        <p class="flash flash-success inline-flash" role="status" data-form-success hidden>Dəyişikliklər yadda saxlanıldı.</p>
+        <div class="form-actions">
+            <a class="btn btn-ghost" href="/customers">Ləğv et</a>
+            <button class="btn btn-primary" type="submit">Yadda saxla</button>
+        </div>
+    </form>
+    <section class="card">
+        <div class="card-head"><h2>Sifarişlər</h2><span class="muted">1</span></div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Nömrə</th><th>Tarix</th><th>Məhsul</th><th class="num">Miqdar</th><th>Əlaqəli şəxslər</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr>
+                    <td class="nowrap"><a href="/order-SF-2026-0009">SF-2026-0009</a></td>
+                    <td>15.11.2026</td>
+                    <td>Metal ayaqlı stol</td>
+                    <td class="num">4</td>
+                    <td>Fərid Məmmədli, Lalə Həsənli</td>
+                    <td><span class="badge badge-yellow">Kalkulyasiya / Gözləyir</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>

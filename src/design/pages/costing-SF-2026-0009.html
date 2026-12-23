@@ -1,0 +1,128 @@
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Mərhələ 4 · Redaktə</div>
+        <h1>Kalkulyasiya və planlama</h1>
+        <p><a href="/order-SF-2026-0009">SF-2026-0009</a> · Metal ayaqlı stol</p>
+    </div>
+</div>
+    <section class="card card-pad"><dl class="facts">
+    <div><dt>Müştəri</dt><dd>
+        <a href="/customer-6">Gənclik Kafe</a>
+    </dd></div>
+    <div><dt>Əlaqə</dt><dd>
+        <span>Fərid Məmmədli · </span><span>+994 50 410 00 06</span>
+    </dd></div>
+    <div><dt>Sifariş növü</dt><dd>Mövcud məhsul</dd></div>
+    <div><dt>Məhsul</dt><dd>Metal ayaqlı stol</dd></div>
+    <div><dt>Miqdar</dt><dd>4 ədəd</dd></div>
+    <div><dt>Menecer</dt><dd>Rauf Quliyev</dd></div>
+    <div><dt>İstənilən tarix</dt><dd>06.12.2026</dd></div>
+</dl></section>
+
+    <p class="flash flash-info inline-flash" role="note">Kalkulyasiya menecerin təsdiqini gözləyir. Menecer təsdiqləyənə qədər dəyişə bilərsiniz. Yadda saxladıqda yenidən təsdiqə göndərilir.</p>
+
+    <form onsubmit="this.querySelector('[data-saved]').hidden = false; return false" class="stack" action="#" method="post">
+        <section class="card">
+            <div class="card-head">
+                <h2>Xammal maya dəyəri və anbar qalığı</h2>
+                <span class="muted">Qalıq 4 ədəd üçün, məbləğ 1 ədəd üçün</span>
+            </div>
+            <div class="table-wrap">
+                <table class="table" id="cost-lines">
+                    <thead><tr><th>Xammal</th><th>Sex</th><th class="num">Lazım olan</th><th class="num" title="Sexin öz anbarındakı sərbəst qalıq, əl ilə daxil edilir">Sex anbarı <small class="muted">sərbəst</small></th><th class="num" title="Mərkəzi anbarın sərbəst qalığı, sex anbarına keçən miqdar çıxılır">Mərkəzi anbar <small class="muted">sərbəst</small></th><th class="num">Satınalmaya</th><th class="num">Son alış qiyməti</th><th class="num">Məbləğ</th></tr></thead>
+                    <tbody>
+                    <tr data-per="1" data-name="MDF lövhə 16 mm" data-sex="Laminasiya sexi" data-unit="ədəd" data-central="10">
+                        <td>MDF lövhə 16 mm</td>
+                        <td>Laminasiya sexi</td>
+                        <td class="num" data-need></td>
+                        <td class="num"><input class="input-stock" type="number" min="0" step="any" name="sexStock_XM-002" value="0" aria-label="Sex anbarı, sərbəst: MDF lövhə 16 mm (Laminasiya sexi)"></td>
+                        <td class="num" data-central-cell></td>
+                        <td class="num" data-buy-cell></td>
+                        <td class="num"><span data-price="38.00">38.00 AZN</span></td>
+                        <td class="num" data-amount></td>
+                    </tr>
+                    <tr data-per="0.5" data-name="Boya (poliuretan)" data-sex="Boya sexi" data-unit="kq" data-central="18">
+                        <td>Boya (poliuretan)</td>
+                        <td>Boya sexi</td>
+                        <td class="num" data-need></td>
+                        <td class="num"><input class="input-stock" type="number" min="0" step="any" name="sexStock_XM-008" value="0.5" aria-label="Sex anbarı, sərbəst: Boya (poliuretan) (Boya sexi)"></td>
+                        <td class="num" data-central-cell></td>
+                        <td class="num" data-buy-cell></td>
+                        <td class="num"><span data-price="14.90">14.90 AZN</span></td>
+                        <td class="num" data-amount></td>
+                    </tr>
+                    <tr data-per="1" data-name="Metal ayaq dəsti" data-sex="Çilingər sexi" data-unit="dəst" data-central="1">
+                        <td>Metal ayaq dəsti</td>
+                        <td>Çilingər sexi</td>
+                        <td class="num" data-need></td>
+                        <td class="num"><input class="input-stock" type="number" min="0" step="any" name="sexStock_YF-003" value="0" aria-label="Sex anbarı, sərbəst: Metal ayaq dəsti (Çilingər sexi)"></td>
+                        <td class="num" data-central-cell></td>
+                        <td class="num" data-buy-cell></td>
+                        <td class="num"><span data-price="23.00">23.00 AZN</span></td>
+                        <td class="num" data-amount></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-foot">
+                <p class="note"><strong data-buy-count>0 xammal</strong> satınalmaya getməlidir. Sex anbarının qalığı əl ilə yazılır və mərkəzi anbardan çıxılır. Əvvəl sex anbarı, sonra mərkəzi anbar istifadə olunur.</p>
+                <button class="btn btn-primary btn-small" type="button" data-open-purchase>Satınalmaya göndər</button>
+            </div>
+        </section>
+
+        <p class="flash flash-success inline-flash" role="status" data-purchase-sent hidden></p>
+
+        <div class="columns">
+            <section class="card card-pad">
+                <h2>Xərc və gəlir</h2>
+                <div class="form-grid">
+                    <label>Əlavə xərc, % <input id="expensePct" name="expensePct" type="number" min="0" step="0.01" value="25" required></label>
+                    <label>Gəlir, % <input id="profitPct" name="profitPct" type="number" min="0" step="0.01" value="50" required></label>
+                </div>
+                <table class="table calc">
+                    <tr><td>Xammal maya dəyəri</td><td class="num" id="r-material"></td></tr>
+                    <tr><td>Əlavə xərc</td><td class="num" id="r-expense"></td></tr>
+                    <tr class="subtotal"><td>Cəmi xərc</td><td class="num" id="r-total"></td></tr>
+                    <tr><td>Gəlir</td><td class="num" id="r-profit"></td></tr>
+                    <tr class="subtotal"><td>Satış qiyməti (1 ədəd)</td><td class="num" id="r-unit"></td></tr>
+                    <tr class="grand"><td>Sifariş cəmi (4 ədəd)</td><td class="num" id="r-order" data-order-qty="4"></td></tr>
+                </table>
+            </section>
+            <section class="card card-pad">
+                <h2>İstehsal planı</h2>
+                <div class="form-grid">
+                    <label>İstehsal tarixi <input name="productionDate" type="date" value="2026-11-17" required></label>
+                    <label>İstehsal müddəti, gün <input name="productionDays" type="number" min="1" value="7" required></label>
+                </div>
+                <label>İstehsal şərtləri <textarea name="conditions" rows="4"></textarea></label>
+            </section>
+        </div>
+
+        <p class="flash flash-success inline-flash" role="status" data-saved hidden>Kalkulyasiya yeniləndi və menecerin təsdiqinə yenidən göndərildi.</p>
+        <div class="form-actions">
+            <a class="btn" href="/order-SF-2026-0009">Ləğv et</a>
+            <button class="btn btn-primary" type="submit">Dəyişiklikləri yadda saxla</button>
+        </div>
+    </form>
+    <dialog id="purchase-dialog" class="dialog dialog-wide" aria-labelledby="purchase-dialog-title">
+        <form class="stack" method="dialog" data-purchase-form>
+            <div class="dialog-head">
+                <div>
+                    <h2 id="purchase-dialog-title">Satınalmaya göndər</h2>
+                    <p class="note">SF-2026-0009 · Metal ayaqlı stol. Hər xammal üçün nə vaxta lazım olduğunu seçin.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-small" data-close-purchase aria-label="Bağla">✕</button>
+            </div>
+            <div class="table-wrap">
+                <table class="table purchase-table">
+                    <thead><tr><th>Xammal</th><th>Sex</th><th class="num">Lazım olan</th><th class="num">Sex anbarından</th><th class="num">Mərkəzi anbardan</th><th class="num">Alınmalı</th><th>Nə vaxt lazımdır</th></tr></thead>
+                    <tbody data-purchase-rows></tbody>
+                </table>
+            </div>
+            <label>Qeyd <textarea name="purchaseNote" rows="2" placeholder="Satınalma üçün əlavə qeyd (istəyə görə)"></textarea></label>
+            <div class="form-actions">
+                <button type="button" class="btn" data-close-purchase>Ləğv et</button>
+                <button class="btn btn-primary" type="submit">Göndər</button>
+            </div>
+        </form>
+    </dialog>

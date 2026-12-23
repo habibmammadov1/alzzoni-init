@@ -1,0 +1,347 @@
+<div class="page-head">
+        <div>
+            <div class="eyebrow">Mərhələ 6</div>
+            <h1>Satınalma</h1>
+            <p>Kalkulyasiyadan gələn hər xammala istehsaldan qabaq konkret cavab verin: ya hansı tarixə alınacağını yazın, ya da imtina edin.</p>
+        </div>
+        <div class="head-actions"><button class="btn btn-primary" type="button" data-open-general>+ Ümumişlək xammal sifarişi</button></div>
+    </div>
+    <nav class="page-tabs" aria-label="Satınalma ekranları"><a href="/purchasing" class="active">Tələblər və cavab</a><a href="/purchasing-review">Cavablara baxış (müdir)</a></nav>
+
+    <section class="status-strip" aria-label="Satınalma statusları">
+        <a href="#requests" class="status-tile tile-yellow"><strong>3</strong><span>Cavab gözləyir</span></a><a href="#ordered" class="status-tile tile-blue"><strong>2</strong><span>Alınacaq</span></a><a href="/purchasing-review#refused" class="status-tile tile-red"><strong>1</strong><span>İmtina</span></a><a href="#received" class="status-tile tile-green"><strong>2</strong><span>Anbara mədaxil edildi</span></a>
+    </section>
+
+    <div class="list-tools" data-pur-filters>
+        <input type="search" class="tool-search" placeholder="Axtar…" aria-label="Nömrə, sifariş, xammal və ya təchizatçı axtar" data-f="q">
+        <div class="tool-pills">
+            <details class="pill-pop" data-pick="status">
+                <summary class="pill" data-label="Vəziyyət">Vəziyyət</summary>
+                <div class="pop-panel pop-list" data-options></div>
+                <input type="hidden" data-f="status">
+            </details>
+            <details class="pill-pop" data-pick="order">
+                <summary class="pill" data-label="Sifariş">Sifariş</summary>
+                <div class="pop-panel pop-list" data-options></div>
+                <input type="hidden" data-f="order">
+            </details>
+            <details class="pill-pop" data-date-pop>
+                <summary class="pill" data-label="Lazım olan tarix">Lazım olan tarix</summary>
+                <div class="pop-panel">
+                    <div class="pop-presets">
+                        <button type="button" data-preset="0">Bu gün</button>
+                        <button type="button" data-preset="7">Növbəti 7 gün</button>
+                        <button type="button" data-preset="30">Növbəti 30 gün</button>
+                    </div>
+                    <label>Başlanğıc <input type="date" data-f="from"></label>
+                    <label>Son <input type="date" data-f="to"></label>
+                </div>
+            </details>
+        </div>
+        <span class="tool-meta"><span data-f-count></span><button type="button" class="link-btn" data-f-reset hidden>Təmizlə</button></span>
+    </div>
+
+    <section class="card" id="requests">
+        <div class="card-head">
+            <h2>Cavab gözləyən tələblər</h2>
+            <span class="muted">Hər tələbə "alırıq" və tarix, ya da imtina</span>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Nömrə</th><th>Sifariş</th><th>Xammal</th><th class="num">Miqdar</th><th>Nə vaxt lazımdır</th><th></th></tr></thead>
+                <tbody>
+                <tr data-request="SA-2026-0004" data-item="Mebel parçası" data-qty="12 m" data-need="2026-12-05" data-need-label="05.12.2026">
+                    <td class="nowrap">SA-2026-0004</td>
+                    <td class="nowrap"><a href="/order-SF-2026-0004">SF-2026-0004</a></td>
+                    <td>Mebel parçası</td>
+                    <td class="num">12 m</td>
+                    <td class="nowrap">05.12.2026</td>
+                    <td class="actions" data-answer-cell><button class="btn btn-small btn-primary" type="button" data-answer>Cavab ver</button></td>
+                </tr>
+                <tr data-request="SA-2026-0005" data-item="Sünger 40 dns" data-qty="4 m²" data-need="2026-12-05" data-need-label="05.12.2026" data-log='[{"at":"28.11.2026 11:40","by":"Nigar Həsənova","changes":[["Miqdar","3 m²","4 m²"]],"note":"Dizaynda oturacaq qalınlaşdı"}]'>
+                    <td class="nowrap">SA-2026-0005</td>
+                    <td class="nowrap"><a href="/order-SF-2026-0004">SF-2026-0004</a></td>
+                    <td>Sünger 40 dns</td>
+                    <td class="num">4 m²</td>
+                    <td class="nowrap">05.12.2026</td>
+                    <td class="actions" data-answer-cell><button class="btn btn-small btn-primary" type="button" data-answer>Cavab ver</button></td>
+                </tr>
+                <tr data-request="SA-2026-0006" data-item="Dekorativ aksesuar (xüsusi)" data-qty="4 ədəd" data-need="2026-12-08" data-need-label="08.12.2026">
+                    <td class="nowrap">SA-2026-0006</td>
+                    <td class="nowrap"><a href="/order-SF-2026-0005">SF-2026-0005</a></td>
+                    <td>Dekorativ aksesuar (xüsusi) <span class="badge badge-yellow">İlk alış</span></td>
+                    <td class="num">4 ədəd</td>
+                    <td class="nowrap">08.12.2026</td>
+                    <td class="actions" data-answer-cell><button class="btn btn-small btn-primary" type="button" data-answer>Cavab ver</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card" id="general">
+        <div class="card-head">
+            <h2>Ümumişlək xammallar</h2>
+            <span class="muted">Heç bir sifarişə bağlı olmayan kley, yapışdırıcı və s.</span>
+        </div>
+        <p class="flash flash-success inline-flash general-flash" role="status" data-general-sent hidden></p>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Nömrə</th><th>Xammal</th><th class="num">Miqdar</th><th>Nə vaxt lazımdır</th><th>Vəziyyət</th></tr></thead>
+                <tbody data-general-rows>
+                <tr data-request="ÜS-2026-0003" data-item="Silikon kley (şəffaf)" data-qty="24 ədəd" data-need="2026-12-03" data-need-label="03.12.2026">
+                    <td class="nowrap">ÜS-2026-0003 <span class="badge">Ümumi</span></td>
+                    <td>Silikon kley (şəffaf)</td>
+                    <td class="num">24 ədəd</td>
+                    <td class="nowrap">03.12.2026</td>
+                    <td class="actions" data-answer-cell><button class="btn btn-small btn-primary" type="button" data-answer>Cavab ver</button></td>
+                </tr>
+                <tr data-request="ÜS-2026-0002" data-item="PVA kley (D3)" data-qty="20 kq" data-need="2026-11-30" data-need-label="30.11.2026" data-arrival="2026-11-29">
+                    <td class="nowrap">ÜS-2026-0002 <span class="badge">Ümumi</span></td>
+                    <td>PVA kley (D3)<br><small class="muted">Yapışdırıcı Mərkəzi · 2 günə çatdırılır</small></td>
+                    <td class="num">20 kq</td>
+                    <td class="nowrap">30.11.2026</td>
+                    <td class="actions"><span class="answer-done">Alınacaq · 29.11.2026</span> <span class="badge badge-green" data-late-badge>Vaxtında</span></td>
+                </tr>
+                <tr>
+                    <td class="nowrap">ÜS-2026-0001 <span class="badge">Ümumi</span></td>
+                    <td>Şurup 4×30<br><small class="muted">Metal Təchizat MMC · qaimə Q-20412</small></td>
+                    <td class="num">5 000 ədəd</td>
+                    <td class="nowrap">22.11.2026</td>
+                    <td class="actions"><span class="badge badge-green">Anbara mədaxil · 20.11.2026</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card" id="ordered">
+        <div class="card-head">
+            <h2>Alınacaq</h2>
+            <span class="muted">Mal gələndə anbarda qaimə ilə qəbul edilir</span>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Nömrə</th><th>Sifariş</th><th>Xammal</th><th class="num">Miqdar</th><th>Lazımdır</th><th>Gələcək</th><th></th></tr></thead>
+                <tbody>
+                <tr data-request="SA-2026-0001" data-item="Metal ayaq dəsti" data-qty="10 dəst" data-need="2026-11-30" data-need-label="30.11.2026" data-arrival="2026-11-28">
+                    <td class="nowrap">SA-2026-0001</td>
+                    <td class="nowrap"><a href="/order-SF-2026-0003">SF-2026-0003</a></td>
+                    <td>Metal ayaq dəsti<br><small class="muted">Metal Təchizat MMC · Anbarda hazırdır, 2 günə çatdırılır</small></td>
+                    <td class="num">10 dəst</td>
+                    <td class="nowrap">30.11.2026</td>
+                    <td class="nowrap stacked">28.11.2026<span class="badge badge-green" data-late-badge>Vaxtında</span></td>
+                    <td class="actions"><a class="btn btn-small" href="/warehouse">Anbarda qəbul et</a></td>
+                </tr>
+                <tr data-request="SA-2026-0007" data-item="Laminat lövhə 18 mm" data-qty="6 ədəd" data-need="2026-12-01" data-need-label="01.12.2026" data-arrival="2026-12-04">
+                    <td class="nowrap">SA-2026-0007</td>
+                    <td class="nowrap"><a href="/order-SF-2026-0003">SF-2026-0003</a></td>
+                    <td>Laminat lövhə 18 mm<br><small class="muted">Laminat Plus MMC · Rəng xüsusi sifarişlə gəlir</small></td>
+                    <td class="num">6 ədəd</td>
+                    <td class="nowrap">01.12.2026</td>
+                    <td class="nowrap stacked">04.12.2026<span class="badge badge-red" data-late-badge>3 gün gec</span></td>
+                    <td class="actions"><a class="btn btn-small" href="/warehouse">Anbarda qəbul et</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card" id="received">
+        <div class="card-head"><h2>Qəbul edilmiş mallar</h2></div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Nömrə</th><th>Sifariş</th><th>Xammal</th><th class="num">Miqdar</th><th>Təchizatçı</th><th>Qaimə №</th><th>Qəbul tarixi</th></tr></thead>
+                <tbody>
+                <tr>
+                    <td class="nowrap">SA-2026-0002</td>
+                    <td class="nowrap"><a href="/order-SF-2026-0002">SF-2026-0002</a></td>
+                    <td>Mebel parçası</td>
+                    <td class="num">6 m</td>
+                    <td>Tekstil Dünyası MMC</td>
+                    <td>Q-20451</td>
+                    <td class="nowrap">12.11.2026</td>
+                </tr>
+                <tr>
+                    <td class="nowrap">SA-2026-0003</td>
+                    <td class="nowrap"><a href="/order-SF-2026-0001">SF-2026-0001</a></td>
+                    <td>Güzgü şüşə 4 mm</td>
+                    <td class="num">1,5 m²</td>
+                    <td>Laminat Plus MMC</td>
+                    <td>Q-20388</td>
+                    <td class="nowrap">10.11.2026</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <dialog id="answer-dialog" class="dialog" aria-labelledby="answer-title">
+        <form class="stack" method="dialog" data-answer-form>
+            <div class="dialog-head">
+                <div>
+                    <h2 id="answer-title">Cavab ver</h2>
+                    <p class="note" data-answer-info></p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-small" data-close-answer aria-label="Bağla">✕</button>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Cavab">
+                <label><input type="radio" name="decision" value="buy" checked> Alırıq</label>
+                <label><input type="radio" name="decision" value="refuse"> İmtina</label>
+            </div>
+            <div class="form-grid" data-buy>
+                <label>Təchizatçı <input name="supplier" list="suppliers" placeholder="Təchizatçı" data-req></label>
+                <label>Nə vaxt gələcək <input name="arrival" type="date" data-req></label>
+            </div>
+            <p class="flash inline-flash flash-error" data-late hidden></p>
+            <label data-refuse hidden>İmtina səbəbi
+                <select name="reason">
+                    <option value="">Səbəb seçin</option>
+                    <option>Bazarda yoxdur</option>
+                    <option>Qiymət çox bahadır</option>
+                    <option>Təchizatçı müddəti uyğun deyil</option>
+                    <option>Minimum sifariş miqdarı çoxdur</option>
+                    <option>Digər</option>
+                </select>
+            </label>
+            <label>Qeyd <textarea name="note" rows="3" placeholder="Müdir və kalkulyasiya üçün qeyd"></textarea></label>
+            <div class="form-actions">
+                <button type="button" class="btn" data-close-answer>Ləğv et</button>
+                <button class="btn btn-primary" type="submit">Cavabı göndər</button>
+            </div>
+        </form>
+        <datalist id="suppliers">
+            <option value="Metal Təchizat MMC"></option>
+            <option value="Laminat Plus MMC"></option>
+            <option value="Tekstil Dünyası MMC"></option>
+            <option value="Aksesuar Mərkəzi"></option>
+        </datalist>
+    </dialog>
+    <dialog id="general-dialog" class="dialog dialog-wide" aria-labelledby="general-title">
+        <form class="stack" method="dialog" data-general-form>
+            <div class="dialog-head">
+                <div>
+                    <h2 id="general-title">Ümumişlək xammal sifarişi</h2>
+                    <p class="note">Sifarişə bağlı olmayan xammallar. Lazım olanları seçin, miqdarı və tarixi yazın. Minimumdan az qalanlar avtomatik seçilib.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-small" data-close-general aria-label="Bağla">✕</button>
+            </div>
+            <div class="table-wrap">
+                <table class="table purchase-table general-table">
+                    <thead><tr><th>Xammal</th><th class="num">Anbar qalığı</th><th class="num">Minimum</th><th>Miqdar</th><th>Nə vaxt lazımdır</th></tr></thead>
+                    <tbody>
+                    <tr data-name="Silikon kley (şəffaf)" data-unit="ədəd" class="is-low">
+                        <td><label class="check"><input type="checkbox" data-pick checked> <span>Silikon kley (şəffaf)</span></label></td>
+                        <td class="num">6 ədəd <span class="badge badge-red">Az qalıb</span></td>
+                        <td class="num muted">20 ədəd</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="34" data-qty aria-label="Miqdar: Silikon kley (şəffaf)"><span>ədəd</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: Silikon kley (şəffaf)"></td>
+                    </tr>
+                    <tr data-name="PVA kley (D3)" data-unit="kq" class="is-low">
+                        <td><label class="check"><input type="checkbox" data-pick checked> <span>PVA kley (D3)</span></label></td>
+                        <td class="num">8 kq <span class="badge badge-red">Az qalıb</span></td>
+                        <td class="num muted">15 kq</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="22" data-qty aria-label="Miqdar: PVA kley (D3)"><span>kq</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: PVA kley (D3)"></td>
+                    </tr>
+                    <tr data-name="Kontakt yapışdırıcı" data-unit="kq">
+                        <td><label class="check"><input type="checkbox" data-pick> <span>Kontakt yapışdırıcı</span></label></td>
+                        <td class="num">12 kq</td>
+                        <td class="num muted">10 kq</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="" data-qty aria-label="Miqdar: Kontakt yapışdırıcı"><span>kq</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: Kontakt yapışdırıcı"></td>
+                    </tr>
+                    <tr data-name="Montaj köpüyü" data-unit="ədəd" class="is-low">
+                        <td><label class="check"><input type="checkbox" data-pick checked> <span>Montaj köpüyü</span></label></td>
+                        <td class="num">4 ədəd <span class="badge badge-red">Az qalıb</span></td>
+                        <td class="num muted">10 ədəd</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="16" data-qty aria-label="Miqdar: Montaj köpüyü"><span>ədəd</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: Montaj köpüyü"></td>
+                    </tr>
+                    <tr data-name="Şurup 4×30" data-unit="ədəd">
+                        <td><label class="check"><input type="checkbox" data-pick> <span>Şurup 4×30</span></label></td>
+                        <td class="num">3 200 ədəd</td>
+                        <td class="num muted">2 000 ədəd</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="" data-qty aria-label="Miqdar: Şurup 4×30"><span>ədəd</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: Şurup 4×30"></td>
+                    </tr>
+                    <tr data-name="Zımpara kağızı P180" data-unit="vərəq" class="is-low">
+                        <td><label class="check"><input type="checkbox" data-pick checked> <span>Zımpara kağızı P180</span></label></td>
+                        <td class="num">40 vərəq <span class="badge badge-red">Az qalıb</span></td>
+                        <td class="num muted">100 vərəq</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="160" data-qty aria-label="Miqdar: Zımpara kağızı P180"><span>vərəq</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: Zımpara kağızı P180"></td>
+                    </tr>
+                    <tr data-name="Boya həlledicisi" data-unit="l">
+                        <td><label class="check"><input type="checkbox" data-pick> <span>Boya həlledicisi</span></label></td>
+                        <td class="num">18 l</td>
+                        <td class="num muted">10 l</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="" data-qty aria-label="Miqdar: Boya həlledicisi"><span>l</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: Boya həlledicisi"></td>
+                    </tr>
+                    <tr data-name="Kromka bant PVC 0,4 mm" data-unit="m">
+                        <td><label class="check"><input type="checkbox" data-pick> <span>Kromka bant PVC 0,4 mm</span></label></td>
+                        <td class="num">650 m</td>
+                        <td class="num muted">500 m</td>
+                        <td><label class="qty-unit"><input type="number" min="0" step="1" value="" data-qty aria-label="Miqdar: Kromka bant PVC 0,4 mm"><span>m</span></label></td>
+                        <td><input type="date" data-need aria-label="Nə vaxt lazımdır: Kromka bant PVC 0,4 mm"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="flash flash-error inline-flash" data-general-error hidden></p>
+            <div class="form-actions">
+                <span class="muted general-count" data-general-count></span>
+                <button type="button" class="btn" data-close-general>Ləğv et</button>
+                <button class="btn btn-primary" type="submit">Satınalmaya göndər</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="edit-dialog" class="dialog" aria-labelledby="edit-title">
+        <form class="stack" method="dialog" data-edit-form>
+            <div class="dialog-head">
+                <div>
+                    <h2 id="edit-title">Tələbi redaktə et</h2>
+                    <p class="note" data-edit-info></p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-small" data-close-edit aria-label="Bağla">✕</button>
+            </div>
+            <div class="form-grid">
+                <label>Miqdar <span class="qty-unit"><input name="qty" type="number" min="0.01" step="any" required><span data-edit-unit></span></span></label>
+                <label>Nə vaxt lazımdır <input name="need" type="date" required></label>
+            </div>
+            <p class="flash flash-info inline-flash" data-edit-warn hidden>Satınalma artıq cavab verib. Dəyişiklik satınalmaya bildiriləcək.</p>
+            <p class="flash flash-error inline-flash" data-edit-error hidden>Heç nə dəyişməyib.</p>
+            <label>Dəyişikliyin səbəbi <textarea name="note" rows="2" required placeholder="Niyə dəyişir?"></textarea></label>
+            <div class="form-actions">
+                <button type="button" class="btn" data-close-edit>Bağla</button>
+                <button class="btn btn-primary" type="submit">Yadda saxla</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="cancel-dialog" class="dialog" aria-labelledby="cancel-title">
+        <form class="stack" method="dialog" data-cancel-form>
+            <div class="dialog-head">
+                <div>
+                    <h2 id="cancel-title">Tələbi ləğv et</h2>
+                    <p class="note" data-cancel-info></p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-small" data-close-cancel aria-label="Bağla">✕</button>
+            </div>
+            <label>Ləğv səbəbi
+                <select name="reason" required>
+                    <option value="">Səbəb seçin</option>
+                    <option>Sifariş dayandırıldı</option>
+                    <option>Dizayn dəyişdi, xammal lazım deyil</option>
+                    <option>Anbarda tapıldı</option>
+                    <option>Səhv daxil edilib</option>
+                    <option>Digər</option>
+                </select>
+            </label>
+            <label>Qeyd <textarea name="note" rows="2" placeholder="İstəyə görə"></textarea></label>
+            <div class="form-actions">
+                <button type="button" class="btn" data-close-cancel>Bağla</button>
+                <button class="btn btn-danger" type="submit">Ləğv et</button>
+            </div>
+        </form>
+    </dialog>

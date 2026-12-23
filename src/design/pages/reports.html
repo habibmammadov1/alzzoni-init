@@ -1,0 +1,97 @@
+<div class="page-head">
+        <div>
+            <div class="eyebrow">Hesabatlar</div>
+            <h1>Tamamlanmış sifarişlər</h1>
+            <p>Təhvil verilmiş sifarişlərin xammal xərci, əlavə xərc, satış qiyməti və gəliri. Hər sifarişin kalkulyasiyasını ayrıca açmaq olar.</p>
+        </div>
+        <div class="head-actions" data-export-hide><button class="btn btn-small" type="button" data-export="xlsx"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Excel</button><button class="btn btn-small" type="button" data-export="pdf"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button></div>
+    </div>
+
+    <div class="segmented report-filter" role="radiogroup" aria-label="Dövr">
+        <label><input type="radio" name="period" value="all" checked> Hamısı</label><label><input type="radio" name="period" value="11"> Noyabr 2026</label><label><input type="radio" name="period" value="10"> Oktyabr 2026</label><label><input type="radio" name="period" value="09"> Sentyabr 2026</label>
+    </div>
+
+    <section class="status-strip report-tiles" aria-label="Yekun">
+        <div class="status-tile"><strong data-sum="count">0</strong><span>Tamamlanmış sifariş</span></div>
+        <div class="status-tile tile-blue"><strong data-sum="sale">0</strong><span>Satış cəmi</span></div>
+        <div class="status-tile tile-yellow"><strong data-sum="material">0</strong><span>Xammal xərci</span></div>
+        <div class="status-tile tile-green"><strong data-sum="profit">0</strong><span>Gəlir</span></div>
+    </section>
+
+    <section class="card">
+        <div class="table-wrap">
+            <table class="table" id="report-table">
+                <thead><tr><th>Sifariş</th><th>Məhsul</th><th>Tamamlandı</th><th class="num">Xammal xərci</th><th class="num">Əlavə xərc</th><th class="num">Satış</th><th class="num">Gəlir</th><th class="num">Marja</th></tr></thead>
+                <tbody>
+                <tr data-month="11" data-sale="867.4" data-material="462.6" data-expense="115.66" data-profit="289.14">
+                    <td class="nowrap"><a href="/report-SF-2026-0001">SF-2026-0001</a><br><small class="muted">Bakı Mebel MMC</small></td>
+                    <td>Dolab 3 qapılı<br><small class="muted">2 ədəd</small></td>
+                    <td class="nowrap">15.11.2026</td>
+                    <td class="num">462,60 AZN</td>
+                    <td class="num">115,66 AZN</td>
+                    <td class="num"><strong>867,40 AZN</strong></td>
+                    <td class="num">289,14 AZN</td>
+                    <td class="num">33,3%</td>
+                </tr>
+                <tr data-month="11" data-sale="697.09" data-material="384.6" data-expense="96.15" data-profit="216.34">
+                    <td class="nowrap"><a href="/report-SF-2025-0142">SF-2025-0142</a><br><small class="muted">Leyla Rzayeva</small></td>
+                    <td>Künc divan<br><small class="muted">1 ədəd</small></td>
+                    <td class="nowrap">02.11.2026</td>
+                    <td class="num">384,60 AZN</td>
+                    <td class="num">96,15 AZN</td>
+                    <td class="num"><strong>697,09 AZN</strong></td>
+                    <td class="num">216,34 AZN</td>
+                    <td class="num">31%</td>
+                </tr>
+                <tr data-month="10" data-sale="1016.4" data-material="580.8" data-expense="145.2" data-profit="290.4">
+                    <td class="nowrap"><a href="/report-SF-2025-0139">SF-2025-0139</a><br><small class="muted">Atrium Dizayn MMC</small></td>
+                    <td>Ofis masası<br><small class="muted">4 ədəd</small></td>
+                    <td class="nowrap">28.10.2026</td>
+                    <td class="num">580,80 AZN</td>
+                    <td class="num">145,20 AZN</td>
+                    <td class="num"><strong>1 016,40 AZN</strong></td>
+                    <td class="num">290,40 AZN</td>
+                    <td class="num">28,6%</td>
+                </tr>
+                <tr data-month="10" data-sale="1845.0" data-material="984.0" data-expense="246.0" data-profit="615.0">
+                    <td class="nowrap"><a href="/report-SF-2025-0136">SF-2025-0136</a><br><small class="muted">Xəzər Otel</small></td>
+                    <td>Komod<br><small class="muted">6 ədəd</small></td>
+                    <td class="nowrap">21.10.2026</td>
+                    <td class="num">984,00 AZN</td>
+                    <td class="num">246,00 AZN</td>
+                    <td class="num"><strong>1 845,00 AZN</strong></td>
+                    <td class="num">615,00 AZN</td>
+                    <td class="num">33,3%</td>
+                </tr>
+                <tr data-month="10" data-sale="1073.64" data-material="617.04" data-expense="123.36" data-profit="333.24">
+                    <td class="nowrap"><a href="/report-SF-2025-0131">SF-2025-0131</a><br><small class="muted">Gənclik Kafe</small></td>
+                    <td>Bar stulu<br><small class="muted">12 ədəd</small></td>
+                    <td class="nowrap">09.10.2026</td>
+                    <td class="num">617,04 AZN</td>
+                    <td class="num">123,36 AZN</td>
+                    <td class="num"><strong>1 073,64 AZN</strong></td>
+                    <td class="num">333,24 AZN</td>
+                    <td class="num">31%</td>
+                </tr>
+                <tr data-month="09" data-sale="681.75" data-material="363.6" data-expense="90.9" data-profit="227.25">
+                    <td class="nowrap"><a href="/report-SF-2025-0127">SF-2025-0127</a><br><small class="muted">Ramil Məmmədov</small></td>
+                    <td>Yataq dəsti<br><small class="muted">1 ədəd</small></td>
+                    <td class="nowrap">30.09.2026</td>
+                    <td class="num">363,60 AZN</td>
+                    <td class="num">90,90 AZN</td>
+                    <td class="num"><strong>681,75 AZN</strong></td>
+                    <td class="num">227,25 AZN</td>
+                    <td class="num">33,3%</td>
+                </tr>
+                </tbody>
+                <tfoot><tr class="report-total">
+                    <td colspan="3">Cəmi</td>
+                    <td class="num" data-foot="material"></td>
+                    <td class="num" data-foot="expense"></td>
+                    <td class="num" data-foot="sale"></td>
+                    <td class="num" data-foot="profit"></td>
+                    <td class="num" data-foot="margin"></td>
+                </tr></tfoot>
+            </table>
+        </div>
+    </section>

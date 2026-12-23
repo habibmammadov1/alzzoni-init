@@ -1,0 +1,43 @@
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Mərhələ 5</div>
+        <h1>İmtina olunan sifarişlər</h1>
+        <p>Müştərinin razı olmadığı və prosesi dayandırılan sifarişlər, imtina səbəbi ilə birlikdə.</p>
+    </div>
+</div>
+    <nav class="page-tabs" aria-label="Təsdiq ekranları"><a href="/approval">Təsdiq gözləyən · 1</a><a href="/approval-refused" class="active">İmtina olunanlar · 3</a></nav>
+
+    <div class="segmented review-filter" role="radiogroup" aria-label="İmtina səbəbi">
+        <label><input type="radio" name="reason" value="all" checked> Hamısı · 3</label><label><input type="radio" name="reason" value="Qiymət bahadır"> Qiymət bahadır · 1</label><label><input type="radio" name="reason" value="Hazırlanma müddəti uyğun deyil"> Hazırlanma müddəti uyğun deyil · 1</label><label><input type="radio" name="reason" value="Müştəri başqa firma seçdi"> Müştəri başqa firma seçdi · 1</label>
+    </div>
+
+    <section class="card">
+        <div class="table-wrap">
+            <table class="table" id="refused-table">
+                <thead><tr><th>Sifariş</th><th>Məhsul</th><th class="num">Məbləğ</th><th>Tarix</th><th>İmtina səbəbi</th></tr></thead>
+                <tbody>
+                <tr data-reason="Qiymət bahadır">
+                    <td class="nowrap"><a href="/order-SF-2026-0008">SF-2026-0008</a><br><small><a class="muted" href="/customer-9">Tural Əhmədov</a></small></td>
+                    <td>Kitab rəfi<br><small class="muted">1 ədəd</small></td>
+                    <td class="num">1 840,00 AZN</td>
+                    <td class="nowrap">17.11.2026<br><small class="muted">Rauf Quliyev</small></td>
+                    <td><span class="badge badge-red">Qiymət bahadır</span><br><small class="muted">Müştəri 1 400 AZN-ə qədər büdcə ayırıb</small></td>
+                </tr>
+                <tr data-reason="Hazırlanma müddəti uyğun deyil">
+                    <td class="nowrap">SF-2025-0140<br><small><a class="muted" href="/customer-3">Ofis Evi MMC</a></small></td>
+                    <td>İclas masası<br><small class="muted">2 ədəd</small></td>
+                    <td class="num">2 960,00 AZN</td>
+                    <td class="nowrap">04.11.2026<br><small class="muted">Nigar Həsənova</small></td>
+                    <td><span class="badge badge-red">Hazırlanma müddəti uyğun deyil</span><br><small class="muted">Masa 20 noyabra lazım idi, biz 5 dekabr dedik</small></td>
+                </tr>
+                <tr data-reason="Müştəri başqa firma seçdi">
+                    <td class="nowrap">SF-2025-0133<br><small><a class="muted" href="/customer-5">Mənzil Plus MMC</a></small></td>
+                    <td>Mətbəx dolabı<br><small class="muted">1 ədəd</small></td>
+                    <td class="num">3 415,50 AZN</td>
+                    <td class="nowrap">16.10.2026<br><small class="muted">Rauf Quliyev</small></td>
+                    <td><span class="badge badge-red">Müştəri başqa firma seçdi</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>

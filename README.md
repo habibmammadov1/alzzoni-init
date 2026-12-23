@@ -1,30 +1,28 @@
-# Alzoni ERP – interfeys dizaynı
+# Alzzoni ERP – frontend
 
-İstehsal sifarişi iş axınının statik HTML/CSS maketi. Backend yoxdur: bütün səhifələr hazır nümunə
-məlumatlarla yazılıb, formalar heç yerə göndərilmir.
-
-Açmaq üçün `index.html` faylını brauzerdə açın və ya qovluğu istənilən statik serverlə paylaşın:
+React, TypeScript, Vite. Backend ayrı layihədədir, bu layihə yalnız onun `/api` ünvanlarından istifadə edir.
 
 ```bash
-python -m http.server 4321
+npm install
+npm run dev
 ```
 
-Sonra http://localhost:4321 ünvanını açın.
+Tətbiq http://localhost:5173 ünvanında açılır. `API_URL` verilməyibsə, cavabları `dev/mock-api.ts` verir;
+sınaq istifadəçiləri də oradadır. Real backend üçün `.env.example` faylını `.env.local` adı ilə kopyalayın.
 
-| Bölmə | Səhifə |
-| --- | --- |
-| İş axını | `index.html` |
-| Sifarişlər | `orders.html`, statuslar üzrə `orders-<status>.html`, tamamlanma bölməsi `orders.html#completion` |
-| Yeni sifariş | `order-new.html` (müştəri və əlaqəli şəxslərin seçimi, "Yeni müştəri" popupu; `?customer=<id>` müştərini əvvəlcədən seçir) |
-| Sifariş | `order-<nömrə>.html`, redaktə: `order-<nömrə>-edit.html` |
-| Dizayn | `design-SF-2026-0006.html` |
-| Kalkulyasiya | `costing-SF-2026-0005.html` |
-| Təsdiq | `approval.html`, `approval-SF-2026-0009.html` (satış qiyməti, satınalma planı), `approval-refused.html` (imtina olunan sifarişlər) |
-| Satınalma | `purchasing.html` (mütəxəssis: alırıq + tarix və ya imtina), `purchasing-review.html` (müdir: cavablara baxış) |
-| Anbar | `warehouse.html` |
-| İstehsal | `production.html` (sexlərin tarixləri, asılılıq, qrafik), `production-sex-<1-4>.html` (sexin sifarişləri, proseslər, qeyd) |
-| Hesabatlar | `reports.html` (tamamlanmış sifarişlər), `report-<nömrə>.html` (sifarişin kalkulyasiya hesabatı) |
-| Məlumatlar | `customers.html`, `customers-huquqi.html`, `customers-fiziki.html`, `customer-<id>.html`, `customer-new.html`, `recipes.html`, `recipe-<kod>.html`, `materials.html` |
-| Sistem | `profile.html`, `users.html`, `user-<id>.html`, `user-new.html`, `settings.html` |
+## Login API
 
-Bütün stillər `css/app.css` faylındadır. Müştəri nümunə məlumatları və müştəri/əlaqəli şəxs formalarının davranışı `js/customers.js` faylındadır.
+| Sorğu | Göndərilir | Cavab |
+| --- | --- | --- |
+| `POST /api/auth/login` | `{ "username", "password" }` | `200` istifadəçi və `HttpOnly` sessiya cookie-si, səhvdirsə `401` |
+| `GET /api/auth/me` | – | `200` istifadəçi, giriş yoxdursa `401` |
+| `POST /api/auth/logout` | – | `204` |
+
+İstifadəçi: `{ "id": 1, "name": "Ad Soyad", "role": "Administrator" }`. Xəta: `{ "message": "..." }`.
+
+## Ekranlar
+
+Təsdiqlənmiş dizaynın bütün səhifələri nümunə məlumatla `src/design/` qovluğundadır və olduğu kimi göstərilir.
+Modul hazır olanda onun React səhifəsi `src/App.tsx`-ə əlavə olunur və həmin ünvanda dizayn səhifəsini əvəz edir.
+
+`static-site/` köhnə statik maketdir. Canlı sayt (`gh-pages` branch-ı) ondan yığılıb.

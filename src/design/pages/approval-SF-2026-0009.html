@@ -1,0 +1,112 @@
+<div class="page-head">
+    <div>
+        <div class="eyebrow">Mərhələ 5</div>
+        <h1>Müştəri və menecer təsdiqi</h1>
+        <p>SF-2026-0009 · Metal ayaqlı stol</p>
+    </div>
+    <div class="head-actions"><a class="btn btn-small" href="/approval-refused">İmtina olunan sifarişlər</a></div>
+</div>
+    <div class="columns">
+        <section class="card card-pad">
+            <h2>Sifariş</h2>
+            <dl class="facts">
+    <div><dt>Müştəri</dt><dd>
+        <span>Gənclik Kafe</span>
+        
+    </dd></div>
+    <div><dt>Əlaqə</dt><dd>
+        <span>Fərid Məmmədli · </span><span>+994 50 410 00 06</span>
+    </dd></div>
+    <div><dt>Sifariş növü</dt><dd>Mövcud məhsul</dd></div>
+    <div><dt>Məhsul</dt><dd>Metal ayaqlı stol</dd></div>
+    <div><dt>Miqdar</dt><dd>4 ədəd</dd></div>
+    <div><dt>Menecer</dt><dd>Rauf Quliyev</dd></div>
+    <div><dt>İstənilən tarix</dt><dd>06.12.2026</dd></div>
+</dl>
+        </section>
+        <section class="card card-pad">
+            <h2>Qiymət</h2>
+            <table class="table calc">
+    <tr class="subtotal"><td>Satış qiyməti (1 ədəd)</td><td class="num">128.34 AZN</td></tr>
+    <tr class="grand"><td>Sifariş cəmi (4 ədəd)</td><td class="num">513.36 AZN</td></tr>
+</table>
+        </section>
+    </div>
+    <section class="card card-pad">
+        <h2>Müştəriyə təqdim edilən şərtlər</h2>
+        <dl class="facts">
+            <div><dt>Son qiymət</dt><dd>513.36 AZN</dd></div>
+            <div><dt>Hazırlanma tarixi</dt><dd>24.11.2026</dd></div>
+            <div><dt>İstehsal müddəti</dt><dd>7 gün</dd></div>
+            <div><dt>İstehsal şərtləri</dt><dd>—</dd></div>
+        </dl>
+    </section>
+
+    <section class="card" id="purchase-plan">
+        <div class="card-head">
+            <h2>Satınalma planı</h2>
+            <a class="muted" href="/purchasing-review">Bütün satınalma planları →</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Xammal</th><th class="num">Lazım olan</th><th>Lazımdır</th><th>Satınalmanın cavabı</th><th>Gələcək</th><th>Qeyd</th></tr></thead>
+                <tbody>
+                <tr>
+                    <td>Laminat lövhə 18 mm</td>
+                    <td class="num">4 ədəd</td>
+                    <td class="nowrap muted">—</td>
+                    <td><span class="badge badge-green">Anbarda var</span></td>
+                    <td class="muted">—</td>
+                    <td class="muted">—</td>
+                </tr>
+                <tr>
+                    <td>Metal profil<br><small class="muted">Metal Təchizat MMC</small></td>
+                    <td class="num">8 m</td>
+                    <td class="nowrap">29.11.2026</td>
+                    <td><span class="badge badge-blue">Alınacaq</span></td>
+                    <td class="nowrap stacked">27.11.2026<span class="badge badge-green">Vaxtında</span></td>
+                    <td class="muted">Anbarda hazırdır</td>
+                </tr>
+                <tr>
+                    <td>Metal ayaq dəsti<br><small class="muted">Metal Təchizat MMC</small></td>
+                    <td class="num">4 dəst</td>
+                    <td class="nowrap">29.11.2026</td>
+                    <td><span class="badge badge-blue">Alınacaq</span></td>
+                    <td class="nowrap stacked">30.11.2026<span class="badge badge-red">1 gün gec</span></td>
+                    <td class="muted">Zavoddan gəlir, 1 gün gecikmə ola bilər</td>
+                </tr>
+                <tr>
+                    <td>Boya (poliuretan)</td>
+                    <td class="num">2 kq</td>
+                    <td class="nowrap">29.11.2026</td>
+                    <td><span class="badge badge-yellow">Cavab gözləyir</span></td>
+                    <td class="muted">—</td>
+                    <td class="muted">—</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="columns">
+        <form onsubmit="return false" class="card card-pad decision" action="#" method="post">
+            <h2>Müştəri razıdır</h2>
+            <input type="hidden" name="approved" value="true">
+            <label class="check"><input type="checkbox" required> Son qiymət yoxlanıldı</label>
+            <label class="check"><input type="checkbox" required> Hazırlanma tarixi yoxlanıldı</label>
+            <label class="check"><input type="checkbox" required> İstehsal şərtləri yoxlanıldı</label>
+            <button class="btn btn-primary" type="submit">Təsdiqlə və istehsala hazırla</button>
+        </form>
+        <form onsubmit="return false" class="card card-pad decision" action="#" method="post">
+            <h2>Müştəri razı deyil</h2>
+            <input type="hidden" name="approved" value="false">
+            <label>İmtina səbəbi
+                <select name="reason" required>
+                    <option value="">Səbəb seçin</option>
+                    <option>Qiymət bahadır</option><option>Hazırlanma müddəti uyğun deyil</option><option>Müştəri başqa firma seçdi</option><option>Dizayn müştərini razı salmadı</option><option>Müştəri sifarişdən vaz keçdi</option><option>Digər</option>
+                </select>
+            </label>
+            <label>Qeyd <textarea name="note" rows="2" placeholder="İstəyə görə"></textarea></label>
+            <button class="btn btn-danger" type="submit">Prosesi dayandır</button>
+        </form>
+    </div>

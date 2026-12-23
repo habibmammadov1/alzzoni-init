@@ -1,0 +1,31 @@
+<div class="page-head">
+    <div>
+        
+        <h1>Elşən Musayev</h1>
+        
+    </div>
+</div>
+    <form onsubmit="return false" class="card card-pad" action="#" method="post">
+        <label>Ad, soyad <input name="name" value="Elşən Musayev" required></label>
+        <label>Rol
+            <select name="role" required>
+                <option value="ADMIN">Administrator</option>
+                <option value="DIREKTOR">Direktor</option>
+                <option value="SATIS">Satış meneceri</option>
+                <option value="DIZAYNER">Dizayner</option>
+                <option value="PLANLAMA" selected="selected">Planlama / Kalkulyasiya</option>
+                <option value="SATINALMA">Satınalma meneceri</option>
+                <option value="ANBAR">Anbardar</option>
+                <option value="ISTEHSAL">İstehsalçı</option>
+            </select>
+        </label>
+        <div class="form-grid">
+            <label>Əlaqə nömrəsi <input name="phone" type="tel" value="+994 50 000 00 04"></label>
+            <label>E-poçt <input name="email" type="email" value="elshan@alzoni.example"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="active" value="true" checked="checked"> Aktiv istifadəçi</label>
+        <div class="form-actions">
+            <a class="btn btn-ghost" href="/users">Ləğv et</a>
+            <button class="btn btn-primary" type="submit">Yadda saxla</button>
+        </div>
+    </form>
