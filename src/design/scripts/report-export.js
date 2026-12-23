@@ -2,19 +2,6 @@ export default function run(navigate, setTimeout) {
 // Hesabatlar: səhifədəki cədvəlləri Excel (.xlsx) və PDF faylı kimi yükləmək.
 // Kitabxanalar yalnız düymə basılanda yüklənir.
 (() => {
-    const LIBS = {
-        xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
-        pdf: 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js'
-    };
-    const loaded = {};
-    const load = key => loaded[key] ||= new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = LIBS[key];
-        s.onload = resolve;
-        s.onerror = () => { delete loaded[key]; reject(new Error('Kitabxana yüklənmədi')); };
-        document.head.append(s);
-    });
-
     const main = document.querySelector('main');
     const title = () => main.querySelector('h1').textContent.trim();
     const period = () => document.querySelector('.report-filter input:checked')?.parentElement.textContent.trim();
@@ -62,7 +49,7 @@ export default function run(navigate, setTimeout) {
     }
 
     async function exportExcel() {
-        await load('xlsx');
+        const XLSX = await import('xlsx');
         const rows = collect();
         const ws = XLSX.utils.aoa_to_sheet([]);
         rows.forEach((r, i) => r.forEach((c, j) => { ws[XLSX.utils.encode_cell({ r: i, c: j })] = c; }));
@@ -77,7 +64,7 @@ export default function run(navigate, setTimeout) {
     }
 
     async function exportPdf() {
-        await load('pdf');
+        const { default: html2pdf } = await import('html2pdf.js');
         const sheet = main.cloneNode(true);
         sheet.className = 'pdf-sheet';
         sheet.querySelectorAll('[data-export-hide], .report-filter, .form-actions, script').forEach(n => n.remove());

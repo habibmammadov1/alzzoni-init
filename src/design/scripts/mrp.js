@@ -115,7 +115,7 @@ const day = iso => iso ? iso.split('-').reverse().join('.') : '—';
 const badge = (group, key) => `<span class="badge badge-${STATUS[group][key][1]}">${STATUS[group][key][0]}</span>`;
 const tag = (label, color) => `<span class="badge badge-${color}">${label}</span>`;
 const mat = code => MATERIALS[code];
-const qty = (code, value) => `${num(value)} ${mat(code).unit}`;
+const qty = (code, value) => `${num(value)} ${esc(mat(code).unit)}`;
 const next = (list, prefix) => `${prefix}-2026-${String(Math.max(...list.map(x => +x.no.slice(-4))) + 1).padStart(4, '0')}`;
 const find = (list, no) => list.find(x => x.no === no);
 const options = (list, selected) => list.map(o => {
@@ -293,7 +293,7 @@ function flash(message, error = false) {
 }
 function openDialog(id, title, body) {
     const box = el(id);
-    box.innerHTML = `<div class="dialog-body"><div class="dialog-head"><h2>${title}</h2><button class="btn btn-small btn-ghost" type="button" data-act="close" aria-label="Bağla">Bağla</button></div>${body}</div>`;
+    box.innerHTML = `<div class="dialog-body"><div class="dialog-head"><h2>${esc(title)}</h2><button class="btn btn-small btn-ghost" type="button" data-act="close" aria-label="Bağla">Bağla</button></div>${body}</div>`;
     if (!box.open) box.showModal();
 }
 const modal = (title, body) => openDialog('modal', title, body);
@@ -333,9 +333,9 @@ function warehouseDashboard() {
         [at('diff'), 'Fərq: ofis qərarı', 'red', '#/transfers', 'status=diff'],
         [PRODUCTION.length, 'Aktiv istehsal planı', 'purple', '#/production']])
     + (central ? card('Qəbul gözləyən çatdırılmalar', table(['Plan', 'Təchizatçı', 'Gözlənilir', 'Status', ''], openPlans().map(p =>
-        `<tr><td>${p.no}</td><td>${p.supplier}</td><td>${day(p.due)}</td><td>${p.status === 'partial' ? tag('Qismən qəbul', 'yellow') : tag('Gözlənilir', 'blue')}</td><td class="actions"><a class="btn btn-small" href="#/receipt/${p.no}">Qəbul et</a></td></tr>`), 'Gözlənilən çatdırılma yoxdur.')) : '')
+        `<tr><td>${p.no}</td><td>${esc(p.supplier)}</td><td>${day(p.due)}</td><td>${p.status === 'partial' ? tag('Qismən qəbul', 'yellow') : tag('Gözlənilir', 'blue')}</td><td class="actions"><a class="btn btn-small" href="#/receipt/${p.no}">Qəbul et</a></td></tr>`), 'Gözlənilən çatdırılma yoxdur.')) : '')
     + card(central ? 'Göndəriləcək transferlər' : 'Qəbul ediləcək transferlər', table(['Transfer', 'Sex', 'Material', 'Status', ''], todo.map(t =>
-        `<tr><td>${t.no}</td><td>${t.to}</td><td>${t.lines.map(l => mat(l.m).name).join('<br>')}</td><td>${badge('transfer', t.status)}</td><td class="actions"><button class="btn btn-small" type="button" data-act="transfer" data-id="${t.no}">${central ? 'Göndər' : 'Qəbul et'}</button></td></tr>`), 'Gözləyən transfer yoxdur.'))
+        `<tr><td>${t.no}</td><td>${esc(t.to)}</td><td>${t.lines.map(l => esc(mat(l.m).name)).join('<br>')}</td><td>${badge('transfer', t.status)}</td><td class="actions"><button class="btn btn-small" type="button" data-act="transfer" data-id="${t.no}">${central ? 'Göndər' : 'Qəbul et'}</button></td></tr>`), 'Gözləyən transfer yoxdur.'))
     + processCard();
 }
 function dashboard() {
@@ -356,7 +356,7 @@ function dashboard() {
             <div class="card-title-row"><h2>Ehtiyacın qarşılanması</h2><a href="#/results">Nəticələr</a></div>
             <div class="bars">${r.lines.map(l => {
                 const share = Math.min(1, (l.available + l.coming) / l.need);
-                return `<div title="${mat(l.m).name}: ehtiyac ${qty(l.m, l.need)}, mövcud və yolda ${qty(l.m, l.available + l.coming)}"><span>${mat(l.m).name}</span>${meter(share)}<span class="num ${l.short ? 'text-red' : 'muted'}">${l.short ? '−' + qty(l.m, l.short) : 'Tam var'}</span></div>`;
+                return `<div title="${esc(mat(l.m).name)}: ehtiyac ${qty(l.m, l.need)}, mövcud və yolda ${qty(l.m, l.available + l.coming)}"><span>${esc(mat(l.m).name)}</span>${meter(share)}<span class="num ${l.short ? 'text-red' : 'muted'}">${l.short ? '−' + qty(l.m, l.short) : 'Tam var'}</span></div>`;
             }).join('') || '<p class="muted">Sifariş seçilməyib.</p>'}</div>
         </section>
         ${sees('production') ? `<section class="card card-pad">
@@ -367,9 +367,9 @@ function dashboard() {
     </div>`
     + processCard()
     + (sees('approval') ? card('Ofis təsdiqi gözləyən mallar', table(['Qəbul', 'Material', 'Səbəb', '#Miqdar', '#Məbləğ'], pendingApprovals().map(a =>
-        `<tr><td>${a.receipt}</td><td>${mat(a.m).name}</td><td>${badge('type', a.type)}</td><td class="num">${qty(a.m, extra(a))}</td><td class="num">${money(extra(a) * mat(a.m).price)}</td></tr>`), 'Gözləyən mal yoxdur.'), '<a href="#/approval">Təsdiqə keç</a>') : '')
+        `<tr><td>${a.receipt}</td><td>${esc(mat(a.m).name)}</td><td>${badge('type', a.type)}</td><td class="num">${qty(a.m, extra(a))}</td><td class="num">${money(extra(a) * mat(a.m).price)}</td></tr>`), 'Gözləyən mal yoxdur.'), '<a href="#/approval">Təsdiqə keç</a>') : '')
     + card('Gözlənilən tədarük', table(['Plan', 'Təchizatçı', 'Gözlənilir', 'Qəbul', ''], open.map(p =>
-        `<tr><td><a href="#/plans/${p.no}">${p.no}</a></td><td>${p.supplier}</td><td>${day(p.due)} ${p.due <= TODAY ? tag('Bu gün', 'yellow') : ''}</td><td>${meter(planDone(p))}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Aç</a></td></tr>`), 'Gözlənilən tədarük yoxdur.'));
+        `<tr><td><a href="#/plans/${p.no}">${p.no}</a></td><td>${esc(p.supplier)}</td><td>${day(p.due)} ${p.due <= TODAY ? tag('Bu gün', 'yellow') : ''}</td><td>${meter(planDone(p))}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Aç</a></td></tr>`), 'Gözlənilən tədarük yoxdur.'));
 }
 
 // ---------- 1. Satış sifarişləri ----------
@@ -379,7 +379,7 @@ function orders() {
     + table(['<input type="checkbox" data-act="select-all" aria-label="Hamısını seç">', 'Sifariş', 'Müştəri', 'Məhsul', '#Miqdar', 'Təhvil', 'Status', ''], SALES.map(o => row(
         `${o.no} ${o.customer} ${PRODUCTS[o.product].name} ${o.manager}`, o.due, {status: o.status, product: o.product},
         `<td><input type="checkbox" data-act="select" data-id="${o.no}" aria-label="${o.no} seç" ${state.selected.has(o.no) ? 'checked' : ''} ${countable(o) ? '' : 'disabled'}></td>
-         <td>${link('order', o.no, o.no)}<small class="muted">${day(o.date)}</small></td><td>${o.customer}<small class="muted">${o.manager}</small></td><td>${PRODUCTS[o.product].name}</td>
+         <td>${link('order', o.no, o.no)}<small class="muted">${day(o.date)}</small></td><td>${esc(o.customer)}<small class="muted">${esc(o.manager)}</small></td><td>${esc(PRODUCTS[o.product].name)}</td>
          <td class="num">${o.qty} ədəd</td><td>${day(o.due)}</td><td>${badge('sale', o.status)}</td><td class="actions">${saleTodo(o) ? `<button class="btn btn-small" type="button" data-act="order" data-id="${o.no}">${saleTodo(o)}</button>` : ''}</td>`)))
     + foot() + `</section><div class="select-bar" id="select-bar">${selectBar()}</div>`;
 }
@@ -392,9 +392,9 @@ const selectBar = () => {
 };
 function orderDrawer(no) {
     const o = find(SALES, no);
-    drawer(o.no, `<div>${badge('sale', o.status)}</div><dl class="facts">${fact('Müştəri', o.customer)}${fact('Menecer', o.manager)}${fact('Məhsul', PRODUCTS[o.product].name)}${fact('Miqdar', o.qty + ' ədəd')}${fact('Sifariş tarixi', day(o.date))}${fact('Təhvil', day(o.due))}</dl>
+    drawer(o.no, `<div>${badge('sale', o.status)}</div><dl class="facts">${fact('Müştəri', esc(o.customer))}${fact('Menecer', esc(o.manager))}${fact('Məhsul', esc(PRODUCTS[o.product].name))}${fact('Miqdar', o.qty + ' ədəd')}${fact('Sifariş tarixi', day(o.date))}${fact('Təhvil', day(o.due))}</dl>
         <h2>Xammal ehtiyacı</h2>${table(['Material', '#1 ədəd', '#Cəmi', '#Mövcud'], Object.entries(PRODUCTS[o.product].bom).map(([m, per]) =>
-        `<tr><td>${mat(m).name}</td><td class="num">${num(per)}</td><td class="num">${qty(m, per * o.qty)}</td><td class="num ${available(m) < per * o.qty ? 'text-red' : ''}">${num(available(m))}</td></tr>`))}
+        `<tr><td>${esc(mat(m).name)}</td><td class="num">${num(per)}</td><td class="num">${qty(m, per * o.qty)}</td><td class="num ${available(m) < per * o.qty ? 'text-red' : ''}">${num(available(m))}</td></tr>`))}
         ${o.reason ? `<p class="note">İmtina səbəbi: ${esc(o.reason)}</p>` : ''}${{
             'Göndər': `<div class="form-actions"><button class="btn btn-primary" type="button" data-act="sale-send" data-id="${o.no}">Təsdiqə göndər</button></div>`,
             'Qərar ver': `<div class="form-actions"><button class="btn btn-danger" type="button" data-act="sale-reject" data-id="${o.no}">İmtina et</button><button class="btn btn-primary" type="button" data-act="sale-approve" data-id="${o.no}">Təsdiqlə</button></div>`
@@ -407,7 +407,7 @@ function calc() {
     return pageHead('MRP hesablaması', 'Seçilmiş sifarişlər resept üzrə xammala açılır, anbar qalığı və yoldakı mallarla müqayisə edilir.')
     + `<form class="stack" data-act="run">`
     + card(`Seçilmiş sifarişlər (${picked.length})`, table(['Sifariş', 'Müştəri', 'Məhsul', '#Miqdar', 'Təhvil', ''], picked.map(o =>
-        `<tr><td>${link('order', o.no, o.no)}</td><td>${o.customer}</td><td>${PRODUCTS[o.product].name}</td><td class="num">${o.qty} ədəd</td><td>${day(o.due)}</td><td class="actions"><button class="btn btn-small btn-ghost" type="button" data-act="unselect" data-id="${o.no}">Çıxar</button></td></tr>`), 'Sifariş seçilməyib.'), '<a href="#/orders">Sifariş seç</a>')
+        `<tr><td>${link('order', o.no, o.no)}</td><td>${esc(o.customer)}</td><td>${esc(PRODUCTS[o.product].name)}</td><td class="num">${o.qty} ədəd</td><td>${day(o.due)}</td><td class="actions"><button class="btn btn-small btn-ghost" type="button" data-act="unselect" data-id="${o.no}">Çıxar</button></td></tr>`), 'Sifariş seçilməyib.'), '<a href="#/orders">Sifariş seç</a>')
     + `<section class="card card-pad"><h2>Hesablama parametrləri</h2>
         <div class="form-grid">
             <label>Planlama dövrü, başlanğıc <input type="date" value="${TODAY}"></label>
@@ -420,7 +420,7 @@ function calc() {
     </section>
     <div class="form-actions"><a class="btn" href="#/orders">Geri</a><button class="btn btn-primary" type="submit" ${picked.length ? '' : 'disabled'}>Hesablamanı başlat</button></div></form>`
     + card('Əvvəlki hesablamalar', table(['Hesablama', 'Tarix', '#Sifariş', '#Çatışmayan material', 'İstifadəçi'], RUNS.map(r =>
-        `<tr><td>${r.no}</td><td>${day(r.date)}</td><td class="num">${r.orders}</td><td class="num">${r.short}</td><td>${r.user}</td></tr>`)));
+        `<tr><td>${r.no}</td><td>${day(r.date)}</td><td class="num">${r.orders}</td><td class="num">${r.short}</td><td>${esc(r.user)}</td></tr>`)));
 }
 function run(form) {
     state.params = {safety: Math.max(0, +form.safety.value || 0), incoming: form.incoming.checked};
@@ -446,15 +446,15 @@ function results() {
         [shorts.length, 'Çatışmır', 'red', '#/results'], [money(sum(shorts, l => l.short * mat(l.m).price)), 'Təxmini alış məbləği', 'yellow', '#/results']])
     + `<div class="filters"><a role="button" tabindex="0" data-act="short" data-id="" class="${state.onlyShort ? '' : 'active'}">Bütün materiallar</a><a role="button" tabindex="0" data-act="short" data-id="1" class="${state.onlyShort ? 'active' : ''}">Yalnız çatışmayan</a></div>
     <section class="card" data-sortable>` + table(['', 'Material', '#Ehtiyac', '#Fiziki', '#Rezerv', '#Mövcud', '#Yolda', '#Çatışmır', 'Nəticə'], (state.onlyShort ? shorts : r.lines).map(l =>
-        `<tr><td><input type="checkbox" data-buy="${l.m}" aria-label="${mat(l.m).name} plana daxil et" ${l.buy ? 'checked' : 'disabled'}></td>
-         <td>${link('source', l.m, mat(l.m).name)}<small class="muted">${l.m} · ${mat(l.m).unit}</small></td><td class="num">${num(l.need)}</td><td class="num">${num(l.physical)}</td><td class="num">${num(l.reserved)}</td><td class="num">${num(l.available)}</td><td class="num">${num(l.coming)}</td>
+        `<tr><td><input type="checkbox" data-buy="${l.m}" aria-label="${esc(mat(l.m).name)} plana daxil et" ${l.buy ? 'checked' : 'disabled'}></td>
+         <td>${link('source', l.m, mat(l.m).name)}<small class="muted">${l.m} · ${esc(mat(l.m).unit)}</small></td><td class="num">${num(l.need)}</td><td class="num">${num(l.physical)}</td><td class="num">${num(l.reserved)}</td><td class="num">${num(l.available)}</td><td class="num">${num(l.coming)}</td>
          <td class="num ${l.short ? 'text-red' : 'muted'}">${num(l.short)}</td><td>${l.short ? (l.available + l.coming > 0 ? tag('Qismən var', 'yellow') : tag('Heç yoxdur', 'red')) : tag('Tam var', 'green')}${l.short && l.asked ? `<br>${tag(`Planda: ${qty(l.m, l.asked)}`, 'blue')}` : ''}</td></tr>`), 'Çatışmayan material yoxdur.')
     + `<div class="table-foot"><span>Mövcud = fiziki − rezerv. Çatışmır = ehtiyac − mövcud − yolda. Qalıqlar cari vəziyyəti göstərir.</span></div></section>`;
 }
 function sourceDrawer(code) {
     const l = state.result.lines.find(x => x.m === code);
     drawer(mat(code).name, `<dl class="facts">${fact('Kod', code)}${fact('Ehtiyac', qty(code, l.need))}${fact('Mövcud', qty(code, l.available))}${fact('Yolda', qty(code, l.coming))}${fact('Çatışmır', qty(code, l.short))}${fact('Son alış qiyməti', money(mat(code).price))}</dl>
-        <h2>Ehtiyac hansı sifarişlərdən yaranır</h2>${table(['Sifariş', 'Müştəri', '#Miqdar'], l.sources.map(s => `<tr><td>${s.order.no}</td><td>${s.order.customer}</td><td class="num">${qty(code, s.qty)}</td></tr>`))}
+        <h2>Ehtiyac hansı sifarişlərdən yaranır</h2>${table(['Sifariş', 'Müştəri', '#Miqdar'], l.sources.map(s => `<tr><td>${s.order.no}</td><td>${esc(s.order.customer)}</td><td class="num">${qty(code, s.qty)}</td></tr>`))}
         ${state.params.safety ? `<p class="note">Ehtiyaca ${state.params.safety}% ehtiyat payı əlavə olunub.</p>` : ''}`);
 }
 function newPlanModal() {
@@ -462,7 +462,7 @@ function newPlanModal() {
     const lines = state.result.lines.filter(l => codes.includes(l.m));
     if (!lines.length) return flash('Plana daxil ediləcək material seçin.', true);
     modal('Satınalma planı yarat', `<form class="stack" data-act="create-plan" data-codes="${codes.join()}">
-        ${table(['Material', '#Miqdar', 'Vahid', '#Qiymət'], lines.map(l => `<tr><td>${mat(l.m).name}</td><td class="num"><input class="qty" type="number" name="qty" min="0.001" step="any" value="${l.buy}" required aria-label="${mat(l.m).name} miqdarı"></td><td>${mat(l.m).unit}</td><td class="num">${money(mat(l.m).price)}</td></tr>`))}
+        ${table(['Material', '#Miqdar', 'Vahid', '#Qiymət'], lines.map(l => `<tr><td>${esc(mat(l.m).name)}</td><td class="num"><input class="qty" type="number" name="qty" min="0.001" step="any" value="${l.buy}" required aria-label="${esc(mat(l.m).name)} miqdarı"></td><td>${esc(mat(l.m).unit)}</td><td class="num">${money(mat(l.m).price)}</td></tr>`))}
         <div class="form-grid"><label>Təchizatçı <select name="supplier" required><option value="">Seçin</option>${options(SUPPLIERS)}</select></label><label>Çatdırılma tarixi <input name="due" type="date" min="${TODAY}" value="2026-12-23" required></label></div>
         ${formActions('Qaralama yarat')}</form>`);
 }
@@ -472,7 +472,7 @@ function plans() {
     return pageHead('Satınalma planları reyestri', 'MRP nəticəsindən yaranan alış planları və onların icrası.', '<a class="btn btn-primary" href="#/results">Nəticədən plan yarat</a>')
     + `<section class="card">${toolbar('Nömrə, təchizatçı, hesablama', [['status', 'Status', statusOptions('plan')], ['supplier', 'Təchizatçı', options(SUPPLIERS)]])}`
     + table(['Plan', 'Təchizatçı', 'Gözlənilir', '#Məbləğ', 'Qəbul', 'Status', ''], PLANS.map(p => row(`${p.no} ${p.supplier} ${p.run}`, p.date, {status: p.status, supplier: p.supplier},
-        `<td><a href="#/plans/${p.no}">${p.no}</a><small class="muted">${day(p.date)}</small></td><td>${p.supplier}<small class="muted">${p.lines.length} material · ${p.run}</small></td><td>${day(p.due)}</td><td class="num">${money(planTotal(p))}</td><td>${meter(planDone(p))}</td><td>${badge('plan', p.status)}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Aç</a></td>`)))
+        `<td><a href="#/plans/${p.no}">${p.no}</a><small class="muted">${day(p.date)}</small></td><td>${esc(p.supplier)}<small class="muted">${p.lines.length} material · ${p.run}</small></td><td>${day(p.due)}</td><td class="num">${money(planTotal(p))}</td><td>${meter(planDone(p))}</td><td>${badge('plan', p.status)}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Aç</a></td>`)))
     + foot(`Cəmi: ${money(sum(PLANS.filter(p => p.status !== 'rejected'), planTotal))} (imtinalar xaric)`) + '</section>';
 }
 
@@ -490,15 +490,15 @@ function planDetail(no) {
     }[p.status] || '';
     const done = p.status === 'received' || p.status === 'closed';
     const excess = APPROVALS.filter(a => a.plan === p.no);
-    return pageHead(p.no, `${p.supplier} · gözlənilir ${day(p.due)}`, badge('plan', p.status) + actions, '<a href="#/plans">Satınalma planları</a>')
+    return pageHead(p.no, `${esc(p.supplier)} · gözlənilir ${day(p.due)}`, badge('plan', p.status) + actions, '<a href="#/plans">Satınalma planları</a>')
     + (p.status === 'rejected' ? `<section class="next"><div class="next-row next-stop"><p>İmtina səbəbi: ${esc(p.reason)}</p></div></section>`
         : `<ol class="stepper">${PLAN_STEPS.map((s, i) => `<li class="step-${i < at || done ? 'done' : i === at ? 'current' : 'todo'}"><span class="step-dot"></span><span>${STATUS.plan[p.status === 'closed' && s === 'received' ? 'closed' : s][0]}</span></li>`).join('')}</ol>`)
     + (p.status === 'closed' ? `<section class="next"><div class="next-row"><p>Qalan miqdar gözlənilmir. Səbəb: ${esc(p.reason)}</p></div></section>` : '')
-    + `<section class="card card-pad"><h2>Plan məlumatları</h2><dl class="facts">${fact('Təchizatçı', edit ? `<select data-plan-field="supplier" data-id="${p.no}" aria-label="Təchizatçı">${options(SUPPLIERS, p.supplier)}</select>` : p.supplier)}${fact('Yaradılıb', day(p.date))}${fact('Çatdırılma tarixi', edit ? `<input type="date" data-plan-field="due" data-id="${p.no}" min="${TODAY}" value="${p.due}" aria-label="Çatdırılma tarixi">` : day(p.due))}${fact('Hesablama', p.run)}${fact('Qəbul anbarı', CENTRAL)}${fact('Cəmi məbləğ', money(planTotal(p)))}</dl></section>`
+    + `<section class="card card-pad"><h2>Plan məlumatları</h2><dl class="facts">${fact('Təchizatçı', edit ? `<select data-plan-field="supplier" data-id="${p.no}" aria-label="Təchizatçı">${options(SUPPLIERS, p.supplier)}</select>` : esc(p.supplier))}${fact('Yaradılıb', day(p.date))}${fact('Çatdırılma tarixi', edit ? `<input type="date" data-plan-field="due" data-id="${p.no}" min="${TODAY}" value="${p.due}" aria-label="Çatdırılma tarixi">` : day(p.due))}${fact('Hesablama', p.run)}${fact('Qəbul anbarı', CENTRAL)}${fact('Cəmi məbləğ', money(planTotal(p)))}</dl></section>`
     + card('Materiallar', table(['Material', '#Plan miqdarı', '#Qəbul edilib', '#Qalıq', '#Qiymət', '#Məbləğ'], [...p.lines.map((l, i) =>
-        `<tr><td>${mat(l.m).name}<small class="muted">${l.m} · ${mat(l.m).unit}</small></td><td class="num">${edit ? `<input class="qty" type="number" min="0.1" step="any" value="${l.qty}" data-plan-qty="${i}" data-id="${p.no}" aria-label="${mat(l.m).name} miqdarı">` : num(l.qty)}</td><td class="num">${num(l.got)}</td><td class="num">${num(Math.max(0, l.qty - l.got))}</td><td class="num">${money(mat(l.m).price)}</td><td class="num">${money(l.qty * mat(l.m).price)}</td></tr>`),
+        `<tr><td>${esc(mat(l.m).name)}<small class="muted">${l.m} · ${esc(mat(l.m).unit)}</small></td><td class="num">${edit ? `<input class="qty" type="number" min="0.1" step="any" value="${l.qty}" data-plan-qty="${i}" data-id="${p.no}" aria-label="${esc(mat(l.m).name)} miqdarı">` : num(l.qty)}</td><td class="num">${num(l.got)}</td><td class="num">${num(Math.max(0, l.qty - l.got))}</td><td class="num">${money(mat(l.m).price)}</td><td class="num">${money(l.qty * mat(l.m).price)}</td></tr>`),
         `<tr class="total"><td>Cəmi</td><td></td><td></td><td></td><td></td><td class="num">${money(planTotal(p))}</td></tr>`]))
-    + (excess.length ? card('Artıq və plandan kənar mallar', table(['Qəbul', 'Material', 'Səbəb', '#Miqdar', 'Qərar'], excess.map(a => `<tr><td>${a.receipt}</td><td>${mat(a.m).name}</td><td>${badge('type', a.type)}</td><td class="num">${qty(a.m, extra(a))}</td><td>${badge('approval', a.status)}</td></tr>`)), sees('approval') ? '<a href="#/approval">Ofis təsdiqi</a>' : '') : '');
+    + (excess.length ? card('Artıq və plandan kənar mallar', table(['Qəbul', 'Material', 'Səbəb', '#Miqdar', 'Qərar'], excess.map(a => `<tr><td>${a.receipt}</td><td>${esc(mat(a.m).name)}</td><td>${badge('type', a.type)}</td><td class="num">${qty(a.m, extra(a))}</td><td>${badge('approval', a.status)}</td></tr>`)), sees('approval') ? '<a href="#/approval">Ofis təsdiqi</a>' : '') : '');
 }
 
 // ---------- 6. Mal qəbulu ----------
@@ -511,17 +511,17 @@ const diffNote = r => {
 const verdict = r => {
     const list = APPROVALS.filter(a => a.receipt === r.no), back = list.filter(a => a.status === 'returned');
     if (list.some(a => a.status === 'pending')) return tag('Ofis yoxlayır', 'yellow');
-    return back.length ? tag('Geri qaytarın: ' + back.map(a => `${mat(a.m).name}, ${qty(a.m, extra(a))}`).join('; '), 'red') : tag('Qeydə alınıb', 'green');
+    return back.length ? tag('Geri qaytarın: ' + back.map(a => `${esc(mat(a.m).name)}, ${qty(a.m, extra(a))}`).join('; '), 'red') : tag('Qeydə alınıb', 'green');
 };
 const receiptHistory = () => card(blind() ? 'Son qəbullarım' : 'Son qəbullar', table(['Qəbul', 'Tarix', 'Plan', 'Qaimə', 'Çatdırılma', blind() ? 'Vəziyyət' : 'Fərq'], RECEIPTS.map(r =>
     `<tr><td>${link('receipt-open', r.no, r.no)}</td><td>${day(r.date)}</td><td>${sees('plans') ? `<a href="#/plans/${r.plan}">${r.plan}</a>` : r.plan}</td><td>${esc(r.invoice)}</td><td>${r.last ? 'Son' : 'Qismən'}</td><td>${blind() ? verdict(r) : diffNote(r)}</td></tr>`)));
 function receiptDrawer(no) {
     const r = find(RECEIPTS, no);
-    drawer(r.no, `<dl class="facts">${fact('Plan', r.plan)}${fact('Təchizatçı', find(PLANS, r.plan).supplier)}${fact('Qaimə', esc(r.invoice))}${fact('Tarix', day(r.date))}${fact('Çatdırılma', r.last ? 'Son çatdırılma' : 'Qismən, qalanı gözlənilir')}</dl>`
-    + (blind() ? `<div>${verdict(r)}</div>` + table(['Material', '#Faktiki'], r.lines.map(l => `<tr><td>${mat(l.m).name}${l.unplanned ? ' ' + tag('Siyahıda yoxdur', 'purple') : ''}</td><td class="num">${qty(l.m, l.actual)}</td></tr>`))
+    drawer(r.no, `<dl class="facts">${fact('Plan', r.plan)}${fact('Təchizatçı', esc(find(PLANS, r.plan).supplier))}${fact('Qaimə', esc(r.invoice))}${fact('Tarix', day(r.date))}${fact('Çatdırılma', r.last ? 'Son çatdırılma' : 'Qismən, qalanı gözlənilir')}</dl>`
+    + (blind() ? `<div>${verdict(r)}</div>` + table(['Material', '#Faktiki'], r.lines.map(l => `<tr><td>${esc(mat(l.m).name)}${l.unplanned ? ' ' + tag('Siyahıda yoxdur', 'purple') : ''}</td><td class="num">${qty(l.m, l.actual)}</td></tr>`))
         : table(['Material', '#Gözlənilən', '#Faktiki', '#Fərq'], r.lines.map(l => {
             const d = tidy(l.actual - l.wait);
-            return `<tr><td>${mat(l.m).name}</td><td class="num">${qty(l.m, l.wait)}</td><td class="num">${qty(l.m, l.actual)}</td><td class="num ${d > 0 ? 'text-yellow' : d < 0 ? 'text-red' : 'muted'}">${d > 0 ? '+' : ''}${num(d)}</td></tr>`;
+            return `<tr><td>${esc(mat(l.m).name)}</td><td class="num">${qty(l.m, l.wait)}</td><td class="num">${qty(l.m, l.actual)}</td><td class="num ${d > 0 ? 'text-yellow' : d < 0 ? 'text-red' : 'muted'}">${d > 0 ? '+' : ''}${num(d)}</td></tr>`;
         }))));
 }
 function receipt(no) {
@@ -533,9 +533,9 @@ function receipt(no) {
     if (!p) return head + '<section class="card"><div class="empty">Qəbul gözləyən plan yoxdur.</div></section>' + receiptHistory();
     const choose = `<label>Satınalma planı <select data-change="receipt-plan">${options(open.map(x => [x.no, `${x.no} · ${x.supplier}`]), p.no)}</select></label>`;
     const status = p.status === 'partial' ? tag('Qismən qəbul', 'yellow') : tag('Gözlənilir', 'blue');
-    if (!write) return head + `<section class="card card-pad"><div class="form-grid">${choose}</div><dl class="facts">${fact('Təchizatçı', p.supplier)}${fact('Gözlənilən tarix', day(p.due))}${fact('Status', status)}</dl></section>`
+    if (!write) return head + `<section class="card card-pad"><div class="form-grid">${choose}</div><dl class="facts">${fact('Təchizatçı', esc(p.supplier))}${fact('Gözlənilən tarix', day(p.due))}${fact('Status', status)}</dl></section>`
         + card('Plan üzrə mallar', table(['Material', '#Plan', '#Qəbul edilib', '#Qalıq', 'Gediş'], p.lines.map(l =>
-            `<tr><td>${mat(l.m).name}<small class="muted">${l.m}</small></td><td class="num">${qty(l.m, l.qty)}</td><td class="num">${num(l.got)}</td><td class="num">${num(Math.max(0, l.qty - l.got))}</td><td>${meter(Math.min(1, l.got / l.qty))}</td></tr>`)))
+            `<tr><td>${esc(mat(l.m).name)}<small class="muted">${l.m}</small></td><td class="num">${qty(l.m, l.qty)}</td><td class="num">${num(l.got)}</td><td class="num">${num(Math.max(0, l.qty - l.got))}</td><td>${meter(Math.min(1, l.got / l.qty))}</td></tr>`)))
         + receiptHistory();
     return head + `<form class="stack" data-act="receive">
         <section class="card card-pad"><div class="card-title-row"><h2>Sənəd</h2>${status}</div><div class="form-grid">${choose}
@@ -543,10 +543,10 @@ function receipt(no) {
             <label>Qəbul tarixi <input type="date" value="${TODAY}" max="${TODAY}" required></label>
             <label>Çatdırılma <select name="delivery">${options([['last', 'Son: hamısı gəldi'], ['part', 'Qismən: qalanı gələcək']])}</select></label></div></section>`
     + card('Gələn mallar', table(['Material', '#İndi gələn', 'Vahid'], p.lines.map(l =>
-        `<tr data-line="${l.m}"><td>${mat(l.m).name}<small class="muted">${l.m}</small></td><td class="num"><input class="qty" type="number" min="0" step="any" placeholder="0" aria-label="${mat(l.m).name} faktiki miqdar"></td><td>${mat(l.m).unit}</td></tr>`))
+        `<tr data-line="${l.m}"><td>${esc(mat(l.m).name)}<small class="muted">${l.m}</small></td><td class="num"><input class="qty" type="number" min="0" step="any" placeholder="0" aria-label="${esc(mat(l.m).name)} faktiki miqdar"></td><td>${esc(mat(l.m).unit)}</td></tr>`))
         + '<div class="table-foot"><span>Gəlməyən malın xanasını boş saxlayın.</span></div>')
     + card('Siyahıda olmayan mallar', table(['Material', '#Miqdar', 'Vəziyyət', ''], state.unplanned.map((u, i) =>
-        `<tr><td>${mat(u.m).name}<small class="muted">${u.m}</small></td><td class="num">${qty(u.m, u.qty)}</td><td>${tag('Ofis təsdiqinə gedir', 'purple')}</td><td class="actions"><button class="btn btn-small btn-ghost" type="button" data-act="drop-unplanned" data-id="${i}">Sil</button></td></tr>`), 'Siyahıda olmayan mal yoxdur.'), '<button class="btn btn-small" type="button" data-act="add-unplanned">Mal əlavə et</button>')
+        `<tr><td>${esc(mat(u.m).name)}<small class="muted">${u.m}</small></td><td class="num">${qty(u.m, u.qty)}</td><td>${tag('Ofis təsdiqinə gedir', 'purple')}</td><td class="actions"><button class="btn btn-small btn-ghost" type="button" data-act="drop-unplanned" data-id="${i}">Sil</button></td></tr>`), 'Siyahıda olmayan mal yoxdur.'), '<button class="btn btn-small" type="button" data-act="add-unplanned">Mal əlavə et</button>')
     + `<label>Qeyd <textarea name="note" rows="2" placeholder="Qablaşdırma, zədə və s."></textarea></label>
         <div class="form-actions"><button class="btn btn-primary" type="submit">Qəbulu təsdiqlə</button></div></form>` + receiptHistory();
 }
@@ -556,7 +556,7 @@ function confirmReceipt(form) {
     if (!all.length) return flash('Ən azı bir mal üçün faktiki miqdar daxil edin.', true);
     state.receiving = {invoice: form.invoice.value.trim(), note: form.note.value.trim(), last: form.delivery.value === 'last', counted};
     modal('Qəbulu təsdiqlə', `<form class="stack" data-act="receive-confirm"><dl class="facts">${fact('Plan', state.receiptPlan)}${fact('Qaimə', esc(state.receiving.invoice))}${fact('Çatdırılma', state.receiving.last ? 'Son' : 'Qismən')}</dl>
-        ${table(['Material', '#Saydığım'], all.map(l => `<tr><td>${mat(l.m).name}</td><td class="num">${qty(l.m, l.actual)}</td></tr>`))}
+        ${table(['Material', '#Saydığım'], all.map(l => `<tr><td>${esc(mat(l.m).name)}</td><td class="num">${qty(l.m, l.actual)}</td></tr>`))}
         <p class="note">Təsdiqdən sonra miqdarı dəyişmək olmur.</p>${formActions('Qəbul et')}</form>`);
 }
 function postReceipt() {
@@ -586,22 +586,22 @@ function approval() {
     + `<div class="filters"><a role="button" tabindex="0" data-act="tab" data-id="pending" class="${state.tab === 'pending' ? 'active' : ''}">Qərar gözləyən</a><a role="button" tabindex="0" data-act="tab" data-id="done" class="${state.tab === 'done' ? 'active' : ''}">Qərar verilmiş</a></div>
     <section class="card">${toolbar('Qəbul, material, təchizatçı', [['type', 'Səbəb', statusOptions('type')]], 'Qəbul')}`
     + table(['Qəbul', 'Material', 'Səbəb', '#Plan', '#Faktiki', '#Fərq', '#Məbləğ', ''], list.map(a => row(`${a.receipt} ${mat(a.m).name} ${a.m} ${find(PLANS, a.plan).supplier}`, a.date, {type: a.type},
-        `<td>${link('decide', a.id, a.receipt)}<small class="muted">${day(a.date)}</small></td><td>${mat(a.m).name}<small class="muted">${find(PLANS, a.plan).supplier}</small></td><td>${badge('type', a.type)}</td><td class="num">${num(a.planned)}</td><td class="num">${num(a.actual)}</td><td class="num text-yellow">+${qty(a.m, extra(a))}</td><td class="num">${money(extra(a) * mat(a.m).price)}</td>
+        `<td>${link('decide', a.id, a.receipt)}<small class="muted">${day(a.date)}</small></td><td>${esc(mat(a.m).name)}<small class="muted">${esc(find(PLANS, a.plan).supplier)}</small></td><td>${badge('type', a.type)}</td><td class="num">${num(a.planned)}</td><td class="num">${num(a.actual)}</td><td class="num text-yellow">+${qty(a.m, extra(a))}</td><td class="num">${money(extra(a) * mat(a.m).price)}</td>
          <td class="actions">${a.status === 'pending' ? `<button class="btn btn-small" type="button" data-act="decide" data-id="${a.id}">Qərar ver</button>` : badge('approval', a.status)}</td>`)), 'Bu bölmədə mal yoxdur.')
     + foot() + '</section>' + (state.tab === 'pending' ?
         card('Təsdiq gözləyən satış sifarişləri', table(['Sifariş', 'Müştəri', 'Məhsul', '#Miqdar', 'Təhvil', ''], SALES.filter(o => o.status === 'pending').map(o =>
-            `<tr><td>${link('order', o.no, o.no)}</td><td>${o.customer}</td><td>${PRODUCTS[o.product].name}</td><td class="num">${o.qty} ədəd</td><td>${day(o.due)}</td><td class="actions"><button class="btn btn-small" type="button" data-act="order" data-id="${o.no}">Qərar ver</button></td></tr>`), 'Gözləyən sifariş yoxdur.'))
+            `<tr><td>${link('order', o.no, o.no)}</td><td>${esc(o.customer)}</td><td>${esc(PRODUCTS[o.product].name)}</td><td class="num">${o.qty} ədəd</td><td>${day(o.due)}</td><td class="actions"><button class="btn btn-small" type="button" data-act="order" data-id="${o.no}">Qərar ver</button></td></tr>`), 'Gözləyən sifariş yoxdur.'))
         + card('Əskik gələn planlar', table(['Plan', 'Təchizatçı', 'Əskik', ''], lackingPlans().map(p =>
-            `<tr><td><a href="#/plans/${p.no}">${p.no}</a></td><td>${p.supplier}</td><td class="text-red">${p.lines.filter(l => l.qty > l.got).map(l => `${mat(l.m).name}, ${qty(l.m, l.qty - l.got)}`).join('<br>')}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Qərar ver</a></td></tr>`), 'Əskik plan yoxdur.'))
+            `<tr><td><a href="#/plans/${p.no}">${p.no}</a></td><td>${esc(p.supplier)}</td><td class="text-red">${p.lines.filter(l => l.qty > l.got).map(l => `${esc(mat(l.m).name)}, ${qty(l.m, l.qty - l.got)}`).join('<br>')}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Qərar ver</a></td></tr>`), 'Əskik plan yoxdur.'))
         + card('Təsdiq gözləyən satınalma planları', table(['Plan', 'Təchizatçı', 'Gözlənilir', '#Məbləğ', ''], PLANS.filter(p => p.status === 'pending').map(p =>
-            `<tr><td><a href="#/plans/${p.no}">${p.no}</a></td><td>${p.supplier}</td><td>${day(p.due)}</td><td class="num">${money(planTotal(p))}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Qərar ver</a></td></tr>`), 'Gözləyən plan yoxdur.'))
+            `<tr><td><a href="#/plans/${p.no}">${p.no}</a></td><td>${esc(p.supplier)}</td><td>${day(p.due)}</td><td class="num">${money(planTotal(p))}</td><td class="actions"><a class="btn btn-small" href="#/plans/${p.no}">Qərar ver</a></td></tr>`), 'Gözləyən plan yoxdur.'))
         + card('Transfer fərqləri', table(['Transfer', 'Sex', 'Əskik', 'Səbəb', ''], TRANSFERS.filter(t => t.status === 'diff').map(t =>
-            `<tr><td>${link('transfer', t.no, t.no)}</td><td>${t.to}</td><td class="text-red">${short(t).map(l => `${mat(l.m).name}, ${qty(l.m, l.qty)}`).join('<br>')}</td><td>${esc(t.reason)}</td><td class="actions"><button class="btn btn-small" type="button" data-act="transfer" data-id="${t.no}">Qərar ver</button></td></tr>`), 'Transfer fərqi yoxdur.')) : '');
+            `<tr><td>${link('transfer', t.no, t.no)}</td><td>${esc(t.to)}</td><td class="text-red">${short(t).map(l => `${esc(mat(l.m).name)}, ${qty(l.m, l.qty)}`).join('<br>')}</td><td>${esc(t.reason)}</td><td class="actions"><button class="btn btn-small" type="button" data-act="transfer" data-id="${t.no}">Qərar ver</button></td></tr>`), 'Transfer fərqi yoxdur.')) : '');
 }
 function decideDrawer(id) {
     const a = APPROVALS.find(x => x.id === +id), p = find(PLANS, a.plan), wait = a.status === 'pending';
     drawer(mat(a.m).name, `<div>${badge('type', a.type)} ${badge('approval', a.status)}</div>
-        <dl class="facts">${fact('Qəbul sənədi', a.receipt)}${fact('Satınalma planı', `<a href="#/plans/${p.no}">${p.no}</a>`)}${fact('Təchizatçı', p.supplier)}${fact('Qəbul edən', a.by)}${fact('Planlaşdırılan', qty(a.m, a.planned))}${fact('Faktiki gələn', qty(a.m, a.actual))}${fact('Təsdiq ediləcək', qty(a.m, extra(a)))}${fact('Məbləğ', money(extra(a) * mat(a.m).price))}${fact('Anbarda mövcud', qty(a.m, available(a.m)))}${fact('Son hesablamada çatışmır', qty(a.m, state.result.lines.find(l => l.m === a.m)?.short || 0))}</dl>
+        <dl class="facts">${fact('Qəbul sənədi', a.receipt)}${fact('Satınalma planı', `<a href="#/plans/${p.no}">${p.no}</a>`)}${fact('Təchizatçı', esc(p.supplier))}${fact('Qəbul edən', esc(a.by))}${fact('Planlaşdırılan', qty(a.m, a.planned))}${fact('Faktiki gələn', qty(a.m, a.actual))}${fact('Təsdiq ediləcək', qty(a.m, extra(a)))}${fact('Məbləğ', money(extra(a) * mat(a.m).price))}${fact('Anbarda mövcud', qty(a.m, available(a.m)))}${fact('Son hesablamada çatışmır', qty(a.m, state.result.lines.find(l => l.m === a.m)?.short || 0))}</dl>
         ${a.note ? `<p class="note">Anbar qeydi: ${esc(a.note)}</p>` : ''}${a.comment ? `<p class="note">Ofis qeydi: ${esc(a.comment)}</p>` : ''}
         ${wait ? `<form class="stack" data-act="decision" data-id="${a.id}"><label>Ofis qeydi <textarea name="comment" rows="3" placeholder="Geri qaytarma üçün səbəb mütləqdir"></textarea></label>
         <div class="form-actions"><button class="btn btn-danger" type="submit" formnovalidate value="returned">Geri qaytar</button><button class="btn btn-primary" type="submit" formnovalidate value="accepted">Anbara qəbul et</button></div></form>` : ''}`);
@@ -614,13 +614,13 @@ function production() {
     + table(['Plan', 'Məhsul', 'Sex', 'Müddət', 'Material', 'Status', ''], PRODUCTION.map(p => {
         const o = find(SALES, p.order);
         return row(`${p.no} ${p.order} ${PRODUCTS[o.product].name} ${o.customer}`, p.start, {status: stage(p), workshop: p.workshop},
-            `<td>${link('production', p.no, p.no)}<small class="muted">${p.order}</small></td><td>${PRODUCTS[o.product].name}<small class="muted">${o.qty} ədəd · ${o.customer}</small></td><td>${p.workshop}</td><td>${day(p.start)}<small class="muted">${day(p.end)}</small></td><td>${meter(coverage(p))}</td><td>${badge('production', stage(p))}</td><td class="actions">${p.stage ? '' : `<a class="btn btn-small" href="#/reservation/${p.no}">Material</a>`}</td>`);
+            `<td>${link('production', p.no, p.no)}<small class="muted">${p.order}</small></td><td>${esc(PRODUCTS[o.product].name)}<small class="muted">${o.qty} ədəd · ${esc(o.customer)}</small></td><td>${esc(p.workshop)}</td><td>${day(p.start)}<small class="muted">${day(p.end)}</small></td><td>${meter(coverage(p))}</td><td>${badge('production', stage(p))}</td><td class="actions">${p.stage ? '' : `<a class="btn btn-small" href="#/reservation/${p.no}">Material</a>`}</td>`);
     })) + foot() + '</section>';
 }
 function productionDrawer(no) {
     const p = find(PRODUCTION, no), o = find(SALES, p.order);
-    drawer(p.no, `<div>${badge('production', stage(p))}</div><dl class="facts">${fact('Sifariş', o.no)}${fact('Müştəri', o.customer)}${fact('Məhsul', PRODUCTS[o.product].name)}${fact('Miqdar', o.qty + ' ədəd')}${fact('Sex', p.workshop)}${fact('Başlama', day(p.start))}${fact('Bitmə', day(p.end))}</dl>
-        <h2>Material ehtiyacı</h2>${table(['Material', '#Tələb', '#Rezerv', '#Sexdə / yolda', '#Qalıq'], requirements(p).map(r => `<tr><td>${mat(r.m).name}</td><td class="num">${qty(r.m, r.need)}</td><td class="num">${num(r.held)}</td><td class="num">${num(r.moved)}</td><td class="num ${r.left ? 'text-red' : 'muted'}">${num(r.left)}</td></tr>`))}
+    drawer(p.no, `<div>${badge('production', stage(p))}</div><dl class="facts">${fact('Sifariş', o.no)}${fact('Müştəri', esc(o.customer))}${fact('Məhsul', esc(PRODUCTS[o.product].name))}${fact('Miqdar', o.qty + ' ədəd')}${fact('Sex', esc(p.workshop))}${fact('Başlama', day(p.start))}${fact('Bitmə', day(p.end))}</dl>
+        <h2>Material ehtiyacı</h2>${table(['Material', '#Tələb', '#Rezerv', '#Sexdə / yolda', '#Qalıq'], requirements(p).map(r => `<tr><td>${esc(mat(r.m).name)}</td><td class="num">${qty(r.m, r.need)}</td><td class="num">${num(r.held)}</td><td class="num">${num(r.moved)}</td><td class="num ${r.left ? 'text-red' : 'muted'}">${num(r.left)}</td></tr>`))}
         ${p.stage ? '' : `<div class="form-actions"><a class="btn btn-primary" href="#/reservation/${p.no}">Material rezervinə bax</a></div>`}`);
 }
 function newProductionModal() {
@@ -638,13 +638,13 @@ function reservation(no) {
     return pageHead('İstehsal üçün material rezervi', 'Fiziki qalıq, başqa planlara ayrılan və sərbəst miqdar görünür. Rezerv yalnız sərbəst qalıqdan edilir.',
         can('send') && unsent(p).length ? `<button class="btn" type="button" data-act="new-transfer" data-id="${p.no}">Transfer yarat</button>` : '')
     + `<section class="card card-pad"><label class="choose">İstehsal planı <select data-change="production">${options(open.map(x => [x.no, `${x.no} · ${PRODUCTS[find(SALES, x.order).product].name}`]), p.no)}</select></label>
-        <dl class="facts">${fact('Sifariş', `${o.no}, ${o.customer}`)}${fact('Məhsul', `${PRODUCTS[o.product].name} × ${o.qty}`)}${fact('Sex', p.workshop)}${fact('Başlama', day(p.start))}${fact('Hazırlıq', Math.round(coverage(p) * 100) + '%')}${fact('Status', badge('production', stage(p)))}</dl></section>
+        <dl class="facts">${fact('Sifariş', `${o.no}, ${esc(o.customer)}`)}${fact('Məhsul', `${esc(PRODUCTS[o.product].name)} × ${o.qty}`)}${fact('Sex', esc(p.workshop))}${fact('Başlama', day(p.start))}${fact('Hazırlıq', Math.round(coverage(p) * 100) + '%')}${fact('Status', badge('production', stage(p)))}</dl></section>
     <form data-act="reserve" data-id="${p.no}"><section class="card"><div class="card-head"><h2>Materiallar</h2>${edit ? '<button class="btn btn-small" type="button" data-act="fill-reserve">Mövcud olanı doldur</button>' : ''}</div>`
     + table(['Material', '#Tələb', '#Fiziki', '#Rezerv', '#Mövcud', 'Qalığın bölgüsü', '#Plana ayrılıb', ...(edit ? ['#Rezerv et'] : []), '#Çatışmır'], reqs.map(r => {
         const m = mat(r.m), free = Math.max(0, available(r.m)), max = tidy(Math.min(free, r.left)), share = m.physical ? reserved(r.m) / m.physical * 100 : 0;
-        return `<tr><td>${m.name}<small class="muted">${r.m} · ${m.unit}</small></td><td class="num">${num(r.need)}</td><td class="num">${num(m.physical)}</td><td class="num">${num(reserved(r.m))}</td><td class="num">${num(free)}</td>
+        return `<tr><td>${esc(m.name)}<small class="muted">${r.m} · ${esc(m.unit)}</small></td><td class="num">${num(r.need)}</td><td class="num">${num(m.physical)}</td><td class="num">${num(reserved(r.m))}</td><td class="num">${num(free)}</td>
             <td title="Rezerv ${num(reserved(r.m))}, mövcud ${num(free)}"><span class="bar">${m.physical ? `<i class="res" style="width:${share}%"></i><i style="width:${100 - share}%"></i>` : ''}</span></td>
-            <td class="num">${num(r.held + r.moved)}</td>${edit ? `<td class="num"><input class="qty" type="number" min="0" max="${max}" step="any" value="0" data-reserve="${r.m}" data-left="${r.left}" ${max ? '' : 'disabled'} aria-label="${m.name} rezerv miqdarı"></td>` : ''}<td class="num ${r.left ? 'text-red' : 'muted'}" data-short>${num(r.left)}</td></tr>`;
+            <td class="num">${num(r.held + r.moved)}</td>${edit ? `<td class="num"><input class="qty" type="number" min="0" max="${max}" step="any" value="0" data-reserve="${r.m}" data-left="${r.left}" ${max ? '' : 'disabled'} aria-label="${esc(m.name)} rezerv miqdarı"></td>` : ''}<td class="num ${r.left ? 'text-red' : 'muted'}" data-short>${num(r.left)}</td></tr>`;
     }))
     + `<div class="table-foot"><span class="legend"><span><i class="res"></i>Rezerv</span><span><i></i>Mövcud</span><span><i class="rest"></i>Qalıq yoxdur</span></span><span>Rezerv bütün planlar üzrə cəmdir.</span></div></section>
     ${edit ? `<div class="form-actions" style="margin-top:24px">${sees('results') ? '<a class="btn" href="#/results">Çatışmazlığa bax</a>' : ''}<button class="btn btn-primary" type="submit">Rezerv et</button></div>` : ''}</form>`;
@@ -665,7 +665,7 @@ function transfers() {
     return pageHead('Anbar transferləri', 'Rezerv edilmiş materialın mərkəzi anbardan sex anbarlarına göndərilməsi və qəbulu.', can('send') ? '<button class="btn btn-primary" type="button" data-act="new-transfer">Yeni transfer</button>' : '')
     + `<section class="card">${toolbar('Nömrə, plan, material', [['status', 'Status', statusOptions('transfer')], ['dest', 'Hara', options(WORKSHOPS)]])}`
     + table(['Transfer', 'Hara', 'Material', '#Tələb', '#Göndərilən', '#Qəbul edilən', 'Status', ''], TRANSFERS.map(t => row(`${t.no} ${t.plan} ${t.lines.map(l => mat(l.m).name).join(' ')}`, t.date, {status: t.status, dest: t.to},
-        `<td>${link('transfer', t.no, t.no)}<small class="muted">${day(t.date)}</small></td><td>${t.to}<small class="muted">${t.plan}</small></td><td>${t.lines.map(l => mat(l.m).name).join('<br>')}</td><td class="num">${t.lines.map(l => qty(l.m, l.qty)).join('<br>')}</td>
+        `<td>${link('transfer', t.no, t.no)}<small class="muted">${day(t.date)}</small></td><td>${esc(t.to)}<small class="muted">${t.plan}</small></td><td>${t.lines.map(l => esc(mat(l.m).name)).join('<br>')}</td><td class="num">${t.lines.map(l => qty(l.m, l.qty)).join('<br>')}</td>
          <td class="num">${t.lines.map(l => l.sent == null ? '—' : `<span class="${l.sent < l.qty ? 'text-yellow' : ''}">${qty(l.m, l.sent)}</span>`).join('<br>')}</td><td class="num">${t.lines.map(l => l.got == null ? '—' : `<span class="${l.got < l.sent ? 'text-red' : ''}">${qty(l.m, l.got)}</span>`).join('<br>')}</td>
          <td>${badge('transfer', t.status)}${partSent(t) ? `<br>${tag('Qismən göndərilib', 'yellow')}` : ''}</td>
          <td class="actions"><button class="btn btn-small" type="button" data-act="transfer" data-id="${t.no}">${transferTodo(t)}</button></td>`)))
@@ -674,7 +674,7 @@ function transfers() {
 function transferDrawer(no) {
     const t = find(TRANSFERS, no), todo = transferTodo(t), send = todo === 'Göndər', take = todo === 'Qəbul et';
     const at = {draft: 0, transit: 1, part: 1, diff: 2}[t.status] ?? 3;
-    const input = (name, l, max) => `<input class="qty" type="number" name="${name}" min="0" max="${max}" step="any" value="${max}" required aria-label="${mat(l.m).name}">`;
+    const input = (name, l, max) => `<input class="qty" type="number" name="${name}" min="0" max="${max}" step="any" value="${max}" required aria-label="${esc(mat(l.m).name)}">`;
     const form = {
         'Göndər': '<p class="note">Anbarda hamısı yoxdursa, miqdarı azaldın. Qalanı rezervdə qalır və sonra göndərilə bilər.</p><div class="form-actions"><button class="btn btn-primary" type="submit">Sexə göndər</button></div>',
         'Qəbul et': `<label>Göndəriləndən az gəlibsə <select name="rest">${options([['wait', 'Qalanı yoldadır, gözləyirəm'], ['diff', 'Daha gəlməyəcək, ofisə bildir']])}</select></label><label>Fərqin səbəbi <textarea name="reason" rows="2" placeholder="Ofisə bildirəndə mütləqdir"></textarea></label><div class="form-actions"><button class="btn btn-primary" type="submit">Qəbulu təsdiqlə</button></div>`,
@@ -682,9 +682,9 @@ function transferDrawer(no) {
     }[todo] || '';
     const rest = can('send') && t.status !== 'draft' && partSent(t) && unsent(find(PRODUCTION, t.plan)).length;
     drawer(t.no, `<ol class="stepper">${['Hazırlanır', 'Yolda', 'Qəbul edilib'].map((s, i) => `<li class="step-${i < at ? 'done' : i === at ? 'current' : 'todo'}"><span class="step-dot"></span><span>${s}</span></li>`).join('')}</ol>
-        <dl class="facts">${fact('Haradan', CENTRAL)}${fact('Hara', t.to)}${fact('İstehsal planı', t.plan)}${fact('Tarix', day(t.date))}${fact('Status', badge('transfer', t.status))}</dl>
+        <dl class="facts">${fact('Haradan', CENTRAL)}${fact('Hara', esc(t.to))}${fact('İstehsal planı', t.plan)}${fact('Tarix', day(t.date))}${fact('Status', badge('transfer', t.status))}</dl>
         <form class="stack" data-act="${send ? 'transfer-send' : take ? 'transfer-receive' : 'transfer-decide'}" data-id="${t.no}">
-        ${table(['Material', '#Tələb', '#Göndərilən', '#Qəbul edilən', ...(take ? ['#İndi gələn'] : [])], t.lines.map(l => `<tr><td>${mat(l.m).name}</td><td class="num">${qty(l.m, l.qty)}</td><td class="num">${send ? input('sent', l, l.qty) : l.sent == null ? '—' : qty(l.m, l.sent)}</td><td class="num">${l.got == null ? '—' : qty(l.m, l.got)}</td>${take ? `<td class="num">${input('got', l, tidy(l.sent - (l.got || 0)))}</td>` : ''}</tr>`))}
+        ${table(['Material', '#Tələb', '#Göndərilən', '#Qəbul edilən', ...(take ? ['#İndi gələn'] : [])], t.lines.map(l => `<tr><td>${esc(mat(l.m).name)}</td><td class="num">${qty(l.m, l.qty)}</td><td class="num">${send ? input('sent', l, l.qty) : l.sent == null ? '—' : qty(l.m, l.sent)}</td><td class="num">${l.got == null ? '—' : qty(l.m, l.got)}</td>${take ? `<td class="num">${input('got', l, tidy(l.sent - (l.got || 0)))}</td>` : ''}</tr>`))}
         ${t.reason ? `<p class="note">Sexin qeydi: ${esc(t.reason)}</p>` : ''}${t.decision ? `<p class="note">Ofis qərarı: ${esc(t.decision)}</p>` : ''}${form}</form>
         ${rest ? `<div class="form-actions"><button class="btn btn-primary" type="button" data-act="new-transfer" data-id="${t.plan}">Qalanı göndər</button></div>` : ''}`);
 }
@@ -693,8 +693,8 @@ function newTransferModal(no) {
     if (!open.length) return flash('Göndərilməyə hazır rezerv yoxdur. Əvvəlcə material rezerv edin.', true);
     const p = open.find(x => x.no === no) || open[0];
     modal('Yeni transfer', `<form class="stack" data-act="create-transfer" data-id="${p.no}"><label>İstehsal planı <select data-change="transfer-plan">${options(open.map(x => [x.no, `${x.no} · ${x.workshop}`]), p.no)}</select></label>
-        <dl class="facts">${fact('Haradan', CENTRAL)}${fact('Hara', p.workshop)}</dl>
-        ${table(['Material', '#Rezervdə', '#Göndər'], unsent(p).map(l => `<tr><td>${mat(l.m).name}</td><td class="num">${qty(l.m, l.qty)}</td><td class="num"><input class="qty" type="number" data-send="${l.m}" min="0" max="${l.qty}" step="any" value="${l.qty}" required aria-label="${mat(l.m).name} göndər"></td></tr>`))}${formActions('Transfer yarat')}</form>`);
+        <dl class="facts">${fact('Haradan', CENTRAL)}${fact('Hara', esc(p.workshop))}</dl>
+        ${table(['Material', '#Rezervdə', '#Göndər'], unsent(p).map(l => `<tr><td>${esc(mat(l.m).name)}</td><td class="num">${qty(l.m, l.qty)}</td><td class="num"><input class="qty" type="number" data-send="${l.m}" min="0" max="${l.qty}" step="any" value="${l.qty}" required aria-label="${esc(mat(l.m).name)} göndər"></td></tr>`))}${formActions('Transfer yarat')}</form>`);
 }
 
 // ---------- Routes ----------

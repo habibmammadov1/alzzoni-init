@@ -1,3 +1,5 @@
+import { esc } from '../escape.js'
+
 export default function run(navigate, setTimeout) {
 // Ümumi istehsal: sexlərin tarixləri, asılılıqlar və qrafik.
 (() => {
@@ -12,7 +14,7 @@ export default function run(navigate, setTimeout) {
         const rows = [...card.querySelectorAll('.prod-plan tbody tr')].map(tr => ({
             tr,
             sex: tr.dataset.sex,
-            name: `<span class="sex-no">Sex ${tr.dataset.sex}</span>${tr.dataset.short}`,
+            name: `<span class="sex-no">Sex ${esc(tr.dataset.sex)}</span>${esc(tr.dataset.short)}`,
             state: tr.dataset.state,
             start: parse(tr.querySelector('[data-start]').value),
             end: parse(tr.querySelector('[data-end]').value),
@@ -55,7 +57,7 @@ export default function run(navigate, setTimeout) {
             if (isNaN(r.start) || isNaN(r.end)) return `<div class="g-label">${r.name}</div><div class="g-track"></div>`;
             const left = x(r.start), width = Math.max(x(r.end + DAY) - left, 100 / days);
             return `<div class="g-label">${r.name}</div>
-                <div class="g-track"><div class="g-bar g-${r.state}${r.conflict ? ' g-conflict' : ''}" style="left:${left}%;width:${width}%" title="${label(r.start)} – ${label(r.end)}"><span>${label(r.start)} – ${label(r.end)}</span></div></div>`;
+                <div class="g-track"><div class="g-bar g-${esc(r.state)}${r.conflict ? ' g-conflict' : ''}" style="left:${left}%;width:${width}%" title="${label(r.start)} – ${label(r.end)}"><span>${label(r.start)} – ${label(r.end)}</span></div></div>`;
         }).join('');
 
         const links = rows.map((r, i) => {

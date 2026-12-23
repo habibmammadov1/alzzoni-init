@@ -1,3 +1,5 @@
+import { esc } from '../escape.js'
+
 export default function run(navigate, setTimeout) {
 // Dizayn ekranı: hər sex üçün xammal seçimi və miqdarın avtomatik hesablanması.
 (() => {
@@ -37,7 +39,7 @@ export default function run(navigate, setTimeout) {
     const unitOf = m => m.unit || CATEGORIES[m.cat].unit;
     const fmt = n => (Math.round(n * 1000) / 1000).toFixed(3).replace(/\.?0+$/, '').replace('.', ',');
     const options = (pairs, selected) => pairs.map(([v, t]) =>
-        `<option value="${v}"${v === selected ? ' selected' : ''}>${t}</option>`).join('');
+        `<option value="${esc(v)}"${v === selected ? ' selected' : ''}>${esc(t)}</option>`).join('');
 
     const template = `
         <div class="mat-row">
@@ -75,7 +77,7 @@ export default function run(navigate, setTimeout) {
     }[shape] || sizeBox('data-el-size', 'Ümumi ölçü', 'Ümumi ölçü'));
 
     const elementRow = (type = '', shape = 'kvadrat') => `
-        <div class="mat-el" data-el data-shape="${shape}">
+        <div class="mat-el" data-el data-shape="${esc(shape)}">
             <select data-el-type aria-label="Əlavə element">
                 <option value="">Element seçin</option>
                 ${options(ELEMENTS, type)}
@@ -175,7 +177,7 @@ export default function run(navigate, setTimeout) {
             const items = MATERIALS.filter(m => m.cat === k && (!q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)));
             if (!items.length) return;
             html += `<div class="combo-group">${c.label}</div>` + items.map(m =>
-                `<button type="button" class="combo-opt${m.code === selected ? ' is-selected' : ''}" role="option" data-code="${m.code}"><span>${m.name}</span><small>${m.code}</small></button>`).join('');
+                `<button type="button" class="combo-opt${m.code === selected ? ' is-selected' : ''}" role="option" data-code="${esc(m.code)}"><span>${esc(m.name)}</span><small>${esc(m.code)}</small></button>`).join('');
         });
         listBox.innerHTML = html || '<p class="combo-none">Heç nə tapılmadı</p>';
         const first = listBox.querySelector('.combo-opt');
@@ -308,8 +310,8 @@ export default function run(navigate, setTimeout) {
         body.innerHTML = sums.size
             ? [...sums].map(([code, r]) => {
                 const m = byCode[code];
-                return `<tr><td><strong>${m.name}</strong> <span class="muted">· ${code} · ${[...r.sexes].join(', ')}</span></td>
-                        <td class="num">${fmt(r.qty)} ${unitOf(m)}</td></tr>`;
+                return `<tr><td><strong>${esc(m.name)}</strong> <span class="muted">· ${esc(code)} · ${esc([...r.sexes].join(', '))}</span></td>
+                        <td class="num">${fmt(r.qty)} ${esc(unitOf(m))}</td></tr>`;
             }).join('')
             : '<tr><td class="muted">Hələ xammal seçilməyib.</td><td></td></tr>';
     }

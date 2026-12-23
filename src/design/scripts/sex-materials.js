@@ -1,3 +1,5 @@
+import { esc } from '../escape.js'
+
 export default function run(navigate, setTimeout) {
 // Sex səhifəsi: hər sifariş üzrə planlanan və istifadə olunan xammal, fərq avtomatik hesablanır.
 (() => {
@@ -17,10 +19,10 @@ export default function run(navigate, setTimeout) {
         }
         const used = num(raw), d = Math.round((used - plan) * 1000) / 1000;
         let html, state;
-        if (d > 0) { html = `<span class="use-diff is-over" title="Plandan çox istifadə olunub">+${fmt(d)} ${unit} artıq</span>`; state = 'over'; }
+        if (d > 0) { html = `<span class="use-diff is-over" title="Plandan çox istifadə olunub">+${fmt(d)} ${esc(unit)} artıq</span>`; state = 'over'; }
         else if (d === 0) { html = '<span class="use-diff is-ok">Plan üzrə</span>'; state = 'ok'; }
-        else if (done) { html = `<span class="use-diff is-saved" title="Anbara qaytarılmalıdır">${fmt(-d)} ${unit} qənaət</span>`; state = 'saved'; }
-        else { html = `<span class="use-diff">${fmt(-d)} ${unit} qalıb</span>`; state = 'left'; }
+        else if (done) { html = `<span class="use-diff is-saved" title="Anbara qaytarılmalıdır">${fmt(-d)} ${esc(unit)} qənaət</span>`; state = 'saved'; }
+        else { html = `<span class="use-diff">${fmt(-d)} ${esc(unit)} qalıb</span>`; state = 'left'; }
         cell.innerHTML = html;
         row.dataset.state = state;
     }

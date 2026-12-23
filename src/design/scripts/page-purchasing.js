@@ -1,3 +1,5 @@
+import { esc } from '../escape.js'
+
 export default function run(navigate, setTimeout) {
         (() => {
             const dialog = document.getElementById('answer-dialog');
@@ -39,10 +41,10 @@ export default function run(navigate, setTimeout) {
                 if (form.decision.value === 'buy') {
                     const d = days(form.arrival.value, row.dataset.need);
                     const badge = d > 0 ? `<span class="badge badge-red" data-late-badge>${d} gün gec</span>` : '<span class="badge badge-green" data-late-badge>Vaxtında</span>';
-                    cell.innerHTML = `<span class="answer-done">Alınacaq · ${label(form.arrival.value)}</span> ${badge}`;
+                    cell.innerHTML = `<span class="answer-done">Alınacaq · ${esc(label(form.arrival.value))}</span> ${badge}`;
                     row.dataset.arrival = form.arrival.value;
                 } else {
-                    cell.innerHTML = `<span class="badge badge-red">İmtina · ${form.reason.value}</span>`;
+                    cell.innerHTML = `<span class="badge badge-red">İmtina · ${esc(form.reason.value)}</span>`;
                     row.dispatchEvent(new CustomEvent('request:refused', { bubbles: true }));
                 }
                 dialog.close();
@@ -86,11 +88,11 @@ export default function run(navigate, setTimeout) {
                     const qty = r.querySelector('[data-qty]').value + ' ' + r.dataset.unit;
                     const iso = r.querySelector('[data-need]').value;
                     const lbl = iso.split('-').reverse().join('.');
-                    body.insertAdjacentHTML('afterbegin', `<tr data-request="${no}" data-item="${r.dataset.name}" data-qty="${qty}" data-need="${iso}" data-need-label="${lbl}" class="is-new">
+                    body.insertAdjacentHTML('afterbegin', `<tr data-request="${no}" data-item="${esc(r.dataset.name)}" data-qty="${esc(qty)}" data-need="${esc(iso)}" data-need-label="${esc(lbl)}" class="is-new">
                         <td class="nowrap">${no} <span class="badge">Ümumi</span></td>
-                        <td>${r.dataset.name}</td>
-                        <td class="num">${qty}</td>
-                        <td class="nowrap">${lbl}</td>
+                        <td>${esc(r.dataset.name)}</td>
+                        <td class="num">${esc(qty)}</td>
+                        <td class="nowrap">${esc(lbl)}</td>
                         <td class="actions" data-answer-cell><button class="btn btn-small btn-primary" type="button" data-answer>Cavab ver</button></td>
                     </tr>`);
                 });
@@ -107,7 +109,6 @@ export default function run(navigate, setTimeout) {
             const USER = 'Valeh Ağayev';
             const label = iso => iso.split('-').reverse().join('.');
             const days = (a, b) => Math.round((new Date(a) - new Date(b)) / 86400000);
-            const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
             const splitQty = q => { const i = q.lastIndexOf(' '); return [q.slice(0, i), q.slice(i + 1)]; };
             const now = () => {
                 const d = new Date(), p = n => String(n).padStart(2, '0');
@@ -295,7 +296,7 @@ export default function run(navigate, setTimeout) {
             const fill = () => box.querySelectorAll('[data-pick]').forEach(pop => {
                 const list = pop.dataset.pick === 'status' ? STATUSES : orders();
                 pop.querySelector('[data-options]').innerHTML = ['', ...list].map(v =>
-                    `<button type="button" data-value="${v}">${v || 'Hamısı'}</button>`).join('');
+                    `<button type="button" data-value="${esc(v)}">${esc(v || 'Hamısı')}</button>`).join('');
             });
 
             const setLabel = (pop, text) => {

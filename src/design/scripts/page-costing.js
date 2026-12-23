@@ -1,3 +1,5 @@
+import { esc } from '../escape.js'
+
 export default function run(navigate, setTimeout) {
         const money = value => value.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' AZN';
         const round = value => Math.round((value + Number.EPSILON) * 100) / 100;
@@ -26,11 +28,11 @@ export default function run(navigate, setTimeout) {
                 Object.assign(d, { need, fromSex, fromCentral, buy, centralNow: central });
                 r.querySelector('[data-need]').textContent = `${fmt(need)} ${u}`;
                 const cc = r.querySelector('[data-central-cell]');
-                cc.innerHTML = `${fmt(central)} ${u}` + (sexBy[d.name] ? `<small class="stock-was" title="Sex anbarına keçən ${fmt(sexBy[d.name])} ${u} çıxılıb">${fmt(base)} − ${fmt(sexBy[d.name])}</small>` : '');
+                cc.innerHTML = `${fmt(central)} ${esc(u)}` + (sexBy[d.name] ? `<small class="stock-was" title="Sex anbarına keçən ${fmt(sexBy[d.name])} ${esc(u)} çıxılıb">${fmt(base)} − ${fmt(sexBy[d.name])}</small>` : '');
                 const parts = [fromSex && `sex anbarından ${fmt(fromSex)}`, fromCentral && `mərkəzi anbardan ${fmt(fromCentral)}`, buy && `satınalmadan ${fmt(buy)}`].filter(Boolean).join(', ');
                 r.querySelector('[data-buy-cell]').innerHTML = buy
-                    ? `<span class="badge badge-red" title="${parts} ${u}">${fmt(buy)} ${u}</span>`
-                    : `<span class="badge badge-green" title="${parts} ${u}">Anbardan ${fmt(need)}</span>`;
+                    ? `<span class="badge badge-red" title="${esc(parts)} ${esc(u)}">${fmt(buy)} ${esc(u)}</span>`
+                    : `<span class="badge badge-green" title="${esc(parts)} ${esc(u)}">Anbardan ${fmt(need)}</span>`;
             });
             document.querySelector('[data-buy-count]').textContent = lines.filter(r => +r.dataset.buy > 0).length + ' xammal';
         };
@@ -71,13 +73,13 @@ export default function run(navigate, setTimeout) {
                 tbody.innerHTML = rows.map((r, i) => {
                     const d = r.dataset, buy = +d.buy;
                     return `<tr${buy ? '' : ' class="is-muted"'}>
-                        <td>${d.name}</td>
-                        <td class="nowrap">${d.sex}</td>
-                        <td class="num">${fmt(d.need)} ${d.unit}</td>
-                        <td class="num">${fmt(d.fromSex)} ${d.unit}</td>
-                        <td class="num">${fmt(d.fromCentral)} ${d.unit}</td>
-                        <td class="num">${buy ? `<strong>${fmt(buy)} ${d.unit}</strong>` : '<span class="badge badge-green">Anbarda var</span>'}</td>
-                        <td>${buy ? `<input type="date" name="needBy_${i}" required aria-label="Nə vaxt lazımdır: ${d.name}">` : '<span class="muted">—</span>'}</td>
+                        <td>${esc(d.name)}</td>
+                        <td class="nowrap">${esc(d.sex)}</td>
+                        <td class="num">${fmt(d.need)} ${esc(d.unit)}</td>
+                        <td class="num">${fmt(d.fromSex)} ${esc(d.unit)}</td>
+                        <td class="num">${fmt(d.fromCentral)} ${esc(d.unit)}</td>
+                        <td class="num">${buy ? `<strong>${fmt(buy)} ${esc(d.unit)}</strong>` : '<span class="badge badge-green">Anbarda var</span>'}</td>
+                        <td>${buy ? `<input type="date" name="needBy_${i}" required aria-label="Nə vaxt lazımdır: ${esc(d.name)}">` : '<span class="muted">—</span>'}</td>
                     </tr>`;
                 }).join('');
             };

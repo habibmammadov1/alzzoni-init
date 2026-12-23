@@ -1,3 +1,5 @@
+import { esc } from '../escape.js'
+
 export default function run(navigate, setTimeout) {
         (() => {
             const box = document.querySelector('[data-order-filters]');
@@ -47,7 +49,7 @@ export default function run(navigate, setTimeout) {
             box.querySelectorAll('[data-pick]').forEach(pop => {
                 const key = pop.dataset.pick;
                 const buttons = ['', ...options[key]].map(v =>
-                    `<button type="button" data-value="${v}">${v || 'Hamısı'}</button>`).join('');
+                    `<button type="button" data-value="${esc(v)}">${esc(v || 'Hamısı')}</button>`).join('');
                 const panel = pop.querySelector('[data-options]');
                 if (key !== 'customer') { panel.innerHTML = buttons; return; }
                 panel.classList.add('has-search');
