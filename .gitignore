@@ -8,5 +8,11 @@ secrets/
 *.key
 *.p12
 *.jks
+*.pfx
+*.sql
+*.bak
+*.log
+.claude/settings.local.json
+graphify-out/
 .idea/
 .vscode/
