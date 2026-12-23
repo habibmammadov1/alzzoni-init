@@ -1,6 +1,9 @@
+import { useEffect, useRef } from 'react'
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router'
 import { useAuth } from './auth'
 import { DESIGN_PAGES, NAV_COUNTS } from './design'
+import { ERP_NAV } from './erp/nav'
+import { allowed, useErp } from './erp/service'
 import { initials } from './initials'
 import { NAV, type NavItem } from './nav'
 
@@ -22,11 +25,17 @@ function ItemLink({ item, active }: { item: NavItem; active: boolean }) {
 export function Layout() {
   const { user } = useAuth()
   const { pathname, search } = useLocation()
+  const erp = useErp()
+  const nav = useRef<HTMLElement>(null)
+  // The menu is longer than a small screen: keep the current entry in sight.
+  useEffect(() => { nav.current?.querySelector('.active')?.scrollIntoView({ block: 'nearest' }) }, [pathname])
   if (!user) return <Navigate to="/login" state={{ from: pathname + search }} replace />
 
   // An order's page, for example, highlights "Sifarişlər".
   const current = DESIGN_PAGES[pathname.slice(1) || 'index']?.menu ?? pathname
   const inMrp = pathname === '/mrp'
+  const isCurrent = (item: NavItem) => item.to === current || pathname.startsWith(`${item.to}/`)
+  const erpNav = ERP_NAV.map((group) => ({ ...group, items: group.items.filter((item) => allowed(erp, user.role, item.module)) })).filter((group) => group.items.length)
 
   return (
     <div className="app">
@@ -36,7 +45,7 @@ export function Layout() {
           <span className="brand-text"><strong>ALZZONI</strong><span>mebel · istehsalat</span></span>
         </Link>
         {inMrp && <label className="role-switch">Rol <select id="role" autoComplete="off" /></label>}
-        <nav aria-label="Əsas menyu">
+        <nav aria-label="Əsas menyu" ref={nav}>
           <div className="nav-title">Proses</div>
           {NAV.map((group) =>
             group.label ? (
@@ -57,6 +66,12 @@ export function Layout() {
               )
             ),
           )}
+          {erpNav.map((group) => (
+            <details className="nav-group" key={group.label} open={group.items.some(isCurrent)}>
+              <summary><Icon paths={group.icon} /><span>{group.label}</span></summary>
+              {group.items.map((item) => <ItemLink key={item.to} item={item} active={isCurrent(item)} />)}
+            </details>
+          ))}
         </nav>
         <p className="credit">
           Platforma <a href="https://www.beitpartners.com/" target="_blank" rel="noopener">BeIT&amp;Partners</a>

@@ -26,3 +26,12 @@ Təsdiqlənmiş dizaynın bütün səhifələri nümunə məlumatla `src/design/
 Modul hazır olanda onun React səhifəsi `src/App.tsx`-ə əlavə olunur və həmin ünvanda dizayn səhifəsini əvəz edir.
 
 `static-site/` köhnə statik maketdir. Canlı sayt (`gh-pages` branch-ı) ondan yığılıb.
+
+## Planlaşdırma və istehsal modulu (`src/erp`)
+
+Yeni ekranlar `/erp/...` ünvanlarında, planşet ekranı `/tablet` ünvanındadır. Menyuda “Planlaşdırma”, “Təminat” və “Sexlər və nəzarət” qruplarıdır.
+
+- Məlumat hələ nümunədir və yalnız brauzerin `localStorage` yaddaşında saxlanır. Bərpa: Sorğu kitabçaları → Sistem.
+- Ekranlar məlumatı `useErp()` ilə oxuyur, dəyişikliyi `run(əmr, məlumat, istifadəçi)` ilə göndərir. Hər ikisi `src/erp/service.ts` faylındadır: backend hazır olanda API çağırışları orada yazılmalıdır.
+- `commands.ts` iş qaydalarıdır, `calc.ts` hesablamalardır (MRP, qalıq, norma). Real qaydalar və icazələr backend-də də yoxlanmalıdır.
+- Köhnə səhifələr (`/orders`, `/approval`, `/mrp` və s.) öz nümunə məlumatını işlədir, bu modula bağlı deyil.
