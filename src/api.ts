@@ -13,11 +13,18 @@ export function setUnauthorizedHandler(handler: () => void) {
 }
 
 export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = {}
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  // The backend refuses writes without a CSRF token. Login and logout replace it, so each write asks for a fresh one.
+  if (method !== 'GET') {
+    const csrf = await api<{ headerName: string; token: string }>('GET', '/auth/csrf')
+    headers[csrf.headerName] = csrf.token
+  }
   let res: Response
   try {
     res = await fetch(`/api${path}`, {
       method,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers,
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {

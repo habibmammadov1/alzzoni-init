@@ -3,6 +3,17 @@ import { api, ApiError, setUnauthorizedHandler } from './api'
 
 export type User = { id: number; name: string; role: string }
 
+/** The user as /auth/login and /auth/me return it. */
+export type UserResponse = { id: number; username: string; fullName: string; roleName: string }
+
+// The screens still check sample roles, where both backend admin roles are "Administrator".
+const ADMIN_ROLES = ['ADMIN', 'SUPER ADMIN']
+const toUser = ({ id, username, fullName, roleName }: UserResponse): User => ({
+  id,
+  name: fullName || username,
+  role: ADMIN_ROLES.includes((roleName ?? '').replace(/[_\s]+/g, ' ').trim().toUpperCase()) ? 'Administrator' : roleName ?? '',
+})
+
 type Auth = {
   user: User | null
   login: (username: string, password: string) => Promise<void>
@@ -24,7 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const check = useCallback(() => {
     setError('')
-    api<User>('GET', '/auth/me').then(setUser, (e: ApiError) => {
+    api<UserResponse>('GET', '/auth/me').then((me) => setUser(toUser(me)), (e: ApiError) => {
       if (e.status !== 401) setError(e.message)
     })
   }, [])
@@ -46,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   if (user === undefined) return null
 
   const login = async (username: string, password: string) =>
-    setUser(await api<User>('POST', '/auth/login', { username, password }))
+    setUser(toUser(await api<UserResponse>('POST', '/auth/login', { username, password })))
   const logout = async () => {
     await api('POST', '/auth/logout')
     setUser(null)

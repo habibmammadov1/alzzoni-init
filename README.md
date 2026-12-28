@@ -14,11 +14,12 @@ sınaq istifadəçiləri də oradadır. Real backend üçün `.env.example` fayl
 
 | Sorğu | Göndərilir | Cavab |
 | --- | --- | --- |
+| `GET /api/auth/csrf` | – | `{ "headerName", "token" }`; hər `POST`, `PUT`, `DELETE` sorğusundan əvvəl alınır və başlıqda göndərilir |
 | `POST /api/auth/login` | `{ "username", "password" }` | `200` istifadəçi və `HttpOnly` sessiya cookie-si, səhvdirsə `401` |
 | `GET /api/auth/me` | – | `200` istifadəçi, giriş yoxdursa `401` |
-| `POST /api/auth/logout` | – | `204` |
+| `POST /api/auth/logout` | – | `200` |
 
-İstifadəçi: `{ "id": 1, "name": "Ad Soyad", "role": "Administrator" }`. Xəta: `{ "message": "..." }`.
+İstifadəçi: `{ "id": 1, "username": "ad", "fullName": "Ad Soyad", "roleName": "ADMIN" }`. Xəta: `{ "message": "..." }`.
 
 ## Ekranlar
 

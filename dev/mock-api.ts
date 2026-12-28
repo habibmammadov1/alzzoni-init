@@ -1,16 +1,16 @@
 import { randomUUID } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
-import type { User } from '../src/auth'
+import type { UserResponse } from '../src/auth'
 
 // Dev-only stand-in for the backend. It is never part of the production build.
 const PASSWORD = 'test1234'
-const USERS: (User & { username: string })[] = [
-  { id: 1, username: 'admin', name: 'Valeh Ağayev', role: 'Administrator' },
-  { id: 7, username: 'satinalma', name: 'Səbinə Abbasova', role: 'Satınalma meneceri' },
-  { id: 8, username: 'anbar', name: 'Vüqar İsmayılov', role: 'Anbardar' },
+const USERS: UserResponse[] = [
+  { id: 1, username: 'admin', fullName: 'Valeh Ağayev', roleName: 'Administrator' },
+  { id: 7, username: 'satinalma', fullName: 'Səbinə Abbasova', roleName: 'Satınalma meneceri' },
+  { id: 8, username: 'anbar', fullName: 'Vüqar İsmayılov', roleName: 'Anbardar' },
 ]
-const sessions = new Map<string, User>()
+const sessions = new Map<string, UserResponse>()
 
 function send(res: ServerResponse, status: number, body?: unknown) {
   res.statusCode = status
@@ -36,12 +36,13 @@ export function mockApi(): Plugin {
             const { username, password } = await readJson(req)
             const found = USERS.find((u) => u.username === username)
             if (!found || password !== PASSWORD) return send(res, 401, { message: 'İstifadəçi adı və ya şifrə yanlışdır.' })
-            const user: User = { id: found.id, name: found.name, role: found.role }
             const id = randomUUID()
-            sessions.set(id, user)
+            sessions.set(id, found)
             res.setHeader('Set-Cookie', `SESSION=${id}; HttpOnly; SameSite=Lax; Path=/`)
-            return send(res, 200, user)
+            return send(res, 200, found)
           }
+          case 'GET /auth/csrf':
+            return send(res, 200, { headerName: 'X-XSRF-TOKEN', token: 'mock' })
           case 'GET /auth/me': {
             const user = sessions.get(sid)
             return user ? send(res, 200, user) : send(res, 401, { message: 'Giriş edilməyib.' })

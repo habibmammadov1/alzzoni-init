@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   const apiUrl = loadEnv(mode, process.cwd(), 'API_').API_URL
   return {
     plugins: [react(), ...(apiUrl ? [] : [mockApi()])],
-    server: { proxy: apiUrl ? { '/api': apiUrl } : undefined },
+    // The backend ties its cookies to its own path (/Alzzoni); here they must reach /api.
+    server: { proxy: apiUrl ? { '/api': { target: apiUrl, changeOrigin: true, cookiePathRewrite: '/' } } : undefined },
   }
 })
