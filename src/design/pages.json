@@ -376,60 +376,6 @@
   "menu": "/settings",
   "narrow": true
  },
- "user-1": {
-  "title": "Valeh Ağayev · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-2": {
-  "title": "Mahir Aliyev · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-3": {
-  "title": "Nigar Həsənova · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-4": {
-  "title": "Rauf Quliyev · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-5": {
-  "title": "Aysel Kərimova · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-6": {
-  "title": "Elşən Musayev · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-7": {
-  "title": "Səbinə Abbasova · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-8": {
-  "title": "Vüqar İsmayılov · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-9": {
-  "title": "Orxan Babayev · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "user-new": {
-  "title": "Yeni istifadəçi · Alzoni ERP",
-  "menu": "/users",
-  "narrow": true
- },
- "users": {
-  "title": "İstifadəçilər · Alzoni ERP",
-  "menu": "/users"
- },
  "warehouse": {
   "title": "Anbar · Alzoni ERP",
   "menu": "/warehouse"

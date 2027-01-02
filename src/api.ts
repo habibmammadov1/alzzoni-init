@@ -35,5 +35,7 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
     if (res.status === 401) onUnauthorized()
     throw new ApiError(res.status, data?.message ?? 'Gözlənilməz xəta baş verdi.')
   }
+  // Some refusals arrive with status 200 and only say so in the body.
+  if (data?.success === false) throw new ApiError(res.status, data.message ?? 'Gözlənilməz xəta baş verdi.')
   return data as T
 }

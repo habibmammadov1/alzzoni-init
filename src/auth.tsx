@@ -1,17 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { api, ApiError, setUnauthorizedHandler } from './api'
 
-export type User = { id: number; name: string; role: string }
+export type User = { id: number; name: string; role: string; roleId: number }
 
 /** The user as /auth/login and /auth/me return it. */
-export type UserResponse = { id: number; username: string; fullName: string; roleName: string }
+export type UserResponse = { id: number; username: string; fullName: string; roleId: number; roleName: string }
 
-const toUser = ({ id, username, fullName, roleName }: UserResponse): User => ({ id, name: fullName || username, role: roleName })
+const toUser = ({ id, username, fullName, roleId, roleName }: UserResponse): User => ({ id, name: fullName || username, role: roleName, roleId })
 
 type Auth = {
   user: User | null
   login: (username: string, password: string) => Promise<void>
   logout: () => Promise<void>
+  /** Reads the signed-in user again, after their own data has changed. */
+  refresh: () => void
 }
 
 const AuthContext = createContext<Auth | null>(null)
@@ -56,5 +58,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await api('POST', '/auth/logout')
     setUser(null)
   }
-  return <AuthContext value={{ user, login, logout }}>{children}</AuthContext>
+  return <AuthContext value={{ user, login, logout, refresh: check }}>{children}</AuthContext>
 }

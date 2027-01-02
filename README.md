@@ -19,7 +19,7 @@ sınaq istifadəçiləri də oradadır. Real backend üçün `.env.example` fayl
 | `GET /api/auth/me` | – | `200` istifadəçi, giriş yoxdursa `401` |
 | `POST /api/auth/logout` | – | `200` |
 
-İstifadəçi: `{ "id": 1, "username": "ad", "fullName": "Ad Soyad", "roleName": "ADMIN" }`. Xəta: `{ "message": "..." }`.
+İstifadəçi: `{ "id": 1, "username": "ad", "fullName": "Ad Soyad", "roleId": 2, "roleName": "ADMIN" }`. Xəta: `{ "message": "..." }`.
 
 ## Ekranlar
 

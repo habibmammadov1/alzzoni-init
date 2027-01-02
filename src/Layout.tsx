@@ -25,7 +25,7 @@ export function Layout() {
   if (!user) return <Navigate to="/login" state={{ from: pathname + search }} replace />
 
   // An order's page, for example, highlights "Sifarişlər".
-  const current = DESIGN_PAGES[pathname.slice(1) || 'index']?.menu ?? pathname
+  const current = pathname.startsWith('/user-') ? '/users' : DESIGN_PAGES[pathname.slice(1) || 'index']?.menu ?? pathname
   const inMrp = pathname === '/mrp'
 
   return (
