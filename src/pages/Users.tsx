@@ -89,9 +89,20 @@ const PasswordFields = () => (
   </div>
 )
 
+const BackToList = () => (
+  <Link className="back-link" to="/users">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5" /></svg>
+    İstifadəçilər
+  </Link>
+)
+
 export function Users() {
-  const { data: users, error } = useLoad<UserDto[]>('/users')
-  const notice = useNotice()
+  const { user: me } = useAuth()
+  const { data: users, setData: setUsers, error } = useLoad<UserDto[]>('/users')
+  const [notice, setNotice] = useState(useNotice())
+  const [leaving, setLeaving] = useState<UserDto>()
+  // The backend checks this rule itself. Here it only hides what it would refuse.
+  const canDelete = (user: UserDto) => me?.roleId === SUPER_ADMIN && user.id !== me.id && user.roleId !== SUPER_ADMIN
   useEffect(() => { document.title = 'İstifadəçilər · Alzoni ERP' }, [])
   return (
     <main className="content">
@@ -105,7 +116,7 @@ export function Users() {
       {users && (
         <section className="card">
           <div className="table-wrap">
-            <table className="table">
+            <table className="table users-table">
               <thead><tr><th>Ad, soyad</th><th>İstifadəçi adı</th><th>Rol</th><th>Əlaqə nömrəsi</th><th>E-poçt</th><th>Status</th><th></th></tr></thead>
               <tbody>
                 {users.map((user) => (
@@ -114,15 +125,25 @@ export function Users() {
                     <td>{user.username}</td>
                     <td>{roleLabel(user)}</td>
                     <td className="nowrap">{user.phone || '—'}</td>
-                    <td>{user.email || '—'}</td>
+                    <td className="user-email">{user.email || '—'}</td>
                     <td><span className={user.active ? 'badge badge-green' : 'badge badge-red'}>{user.active ? 'Aktiv' : 'Deaktiv'}</span></td>
-                    <td className="actions"><Link className="btn btn-small" to={`/user-${user.id}`} aria-label={`${user.fullName}: düzəliş et`}>Düzəliş et</Link></td>
+                    <td className="actions">
+                      <Link className="btn btn-small" to={`/user-${user.id}`} aria-label={`${user.fullName}: düzəliş et`}>Düzəliş et</Link>
+                      {canDelete(user) && <button className="btn btn-small btn-danger" type="button" aria-label={`${user.fullName}: sil`} onClick={() => { setNotice(''); setLeaving(user) }}>Sil</button>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </section>
+      )}
+      {leaving && (
+        <DeleteUser
+          user={leaving}
+          onClose={() => setLeaving(undefined)}
+          onDeleted={(message) => { setUsers(users!.filter((u) => u.id !== leaving.id)); setNotice(message) }}
+        />
       )}
     </main>
   )
@@ -160,7 +181,7 @@ function UserForm({ user, own, save, children }: { user?: UserDto; own?: boolean
       <label className="check"><input type="checkbox" name="active" defaultChecked={user?.active ?? true} disabled={own} /> Aktiv istifadəçi</label>
       {save.messages}
       <div className="form-actions">
-        <Link className="btn btn-ghost" to="/users">{user ? 'Siyahıya qayıt' : 'Ləğv et'}</Link>
+        {!user && <Link className="btn btn-ghost" to="/users">Ləğv et</Link>}
         <button className="btn btn-primary" type="submit" disabled={save.busy}>{save.busy ? 'Saxlanılır…' : 'Yadda saxla'}</button>
       </div>
     </form>
@@ -188,7 +209,7 @@ export function UserNew() {
   }
   return (
     <main className="content narrow">
-      <div className="page-head"><h1>Yeni istifadəçi</h1></div>
+      <div className="page-head"><div><BackToList /><h1>Yeni istifadəçi</h1></div></div>
       <UserForm save={{ ...save, submit }}><PasswordFields /></UserForm>
     </main>
   )
@@ -204,9 +225,8 @@ export function UserEdit({ id }: { id: number }) {
   if (!user) {
     return (
       <main className="content narrow">
-        <div className="page-head"><h1>İstifadəçi</h1></div>
+        <div className="page-head"><div><BackToList /><h1>İstifadəçi</h1></div></div>
         {error ? <p className="form-error" role="alert">{error}</p> : <p className="muted" role="status">Yüklənir…</p>}
-        {error && <div><Link className="btn" to="/users">Siyahıya qayıt</Link></div>}
       </main>
     )
   }
@@ -215,7 +235,6 @@ export function UserEdit({ id }: { id: number }) {
   const own = user.id === me.id
   const isSuper = me.roleId === SUPER_ADMIN
   const canReset = !own && (isSuper ? user.roleId !== SUPER_ADMIN : me.roleId === ADMIN && user.roleId === USER)
-  const canDelete = !own && isSuper && user.roleId !== SUPER_ADMIN
 
   async function submit(form: FormData) {
     const body = userBody(form)
@@ -228,13 +247,12 @@ export function UserEdit({ id }: { id: number }) {
 
   return (
     <main className="content narrow">
-      <div className="page-head"><h1>{user.fullName}</h1></div>
+      <div className="page-head"><div><BackToList /><h1>{user.fullName}</h1></div></div>
       <UserForm user={user} own={own} save={{ ...save, submit }} />
       {isSuper && (user.roleId === SUPER_ADMIN
         ? <section className="card card-pad"><h2>Modul icazələri</h2><p className="muted">Super admin bütün modulları görür.</p></section>
         : <Permissions id={id} />)}
       {canReset && <ResetPassword id={id} />}
-      {canDelete && <DeleteUser user={user} />}
     </main>
   )
 }
@@ -295,26 +313,28 @@ function ResetPassword({ id }: { id: number }) {
   )
 }
 
-function DeleteUser({ user }: { user: UserDto }) {
+/** Asks before deleting. The browser may send the close event late, so the buttons call `onClose` themselves. */
+function DeleteUser({ user, onClose, onDeleted }: { user: UserDto; onClose: () => void; onDeleted: (message: string) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const navigate = useNavigate()
   const { busy, save, messages } = useSave()
+  useEffect(() => { if (!dialog.current!.open) dialog.current!.showModal() }, [])
+  const close = () => {
+    dialog.current!.close()
+    onClose()
+  }
   const remove = () => save(async () => {
-    const { message } = await api<Result>('DELETE', `/users/${user.id}`)
-    navigate('/users', { replace: true, state: { notice: message } })
+    onDeleted((await api<Result>('DELETE', `/users/${user.id}`)).message)
+    close()
   })
   return (
-    <>
-      <div><button className="btn btn-danger" type="button" onClick={() => dialog.current!.showModal()}>İstifadəçini sil</button></div>
-      <dialog className="dialog user-delete" ref={dialog} aria-labelledby="user-delete-title">
-        <h2 id="user-delete-title">{user.fullName} silinsin?</h2>
-        <p>Hesab və modul icazələri silinəcək. Bunu geri qaytarmaq olmur. Girişi müvəqqəti bağlamaq üçün istifadəçini deaktiv edin.</p>
-        {messages}
-        <div className="form-actions">
-          <button className="btn btn-ghost" type="button" autoFocus onClick={() => dialog.current!.close()}>Ləğv et</button>
-          <button className="btn btn-danger" type="button" disabled={busy} onClick={() => void remove()}>{busy ? 'Silinir…' : 'Sil'}</button>
-        </div>
-      </dialog>
-    </>
+    <dialog className="dialog user-delete" ref={dialog} aria-labelledby="user-delete-title" onClose={onClose}>
+      <h2 id="user-delete-title">{user.fullName} silinsin?</h2>
+      <p>Hesab və modul icazələri silinəcək. Bunu geri qaytarmaq olmur. Girişi müvəqqəti bağlamaq üçün istifadəçini deaktiv edin.</p>
+      {messages}
+      <div className="form-actions">
+        <button className="btn btn-ghost" type="button" autoFocus onClick={close}>Ləğv et</button>
+        <button className="btn btn-danger" type="button" disabled={busy} onClick={() => void remove()}>{busy ? 'Silinir…' : 'Sil'}</button>
+      </div>
+    </dialog>
   )
 }
