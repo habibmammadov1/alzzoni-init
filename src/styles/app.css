@@ -171,7 +171,13 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 }
 .avatar-large { width: 64px; height: 64px; font-size: 21px; }
 
-.user-chip { display: flex; align-items: center; gap: 11px; margin: 12px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, .04); color: var(--side-ink); transition: background-color .15s; }
+.side-user { display: grid; gap: 4px; margin: 12px; }
+.side-logout { display: flex; align-items: center; gap: 11px; padding: 9px 10px 9px 18px; border: 0; border-radius: 10px; background: none; color: var(--side-muted); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: background-color .15s, color .15s; }
+.side-logout:hover { background: var(--side-hover); color: var(--side-ink); }
+.side-logout:focus-visible { outline: 2px solid var(--side-ink); outline-offset: -2px; }
+.side-logout:disabled { cursor: default; }
+.side-error { padding: 0 10px; color: #e8a39b; font-size: 12.5px; }
+.user-chip { display: flex; align-items: center; gap: 11px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, .04); color: var(--side-ink); transition: background-color .15s; }
 .user-chip:hover, .user-chip.active { background: var(--side-active); color: var(--side-ink); }
 .user-chip-text { display: grid; min-width: 0; line-height: 1.3; }
 .user-chip-text strong { overflow: hidden; font-size: 13.5px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
@@ -854,7 +860,10 @@ a.or-id:hover { color: var(--ink); text-decoration: underline; text-underline-of
     .sidebar .nav-group a { padding-left: 12px; }
     .nav-title { display: none; }
     .brand { padding: 16px; }
-    .user-chip { position: absolute; top: 10px; right: 12px; margin: 0; padding: 4px; background: transparent; }
+    .side-user { position: absolute; top: 10px; right: 12px; display: flex; align-items: center; margin: 0; }
+    .side-logout { order: -1; gap: 7px; padding: 8px 10px; }
+    .side-error { position: absolute; top: 100%; right: 0; width: max-content; max-width: 80vw; z-index: 5; padding: 8px 12px; border-radius: 8px; background: #3f3f46; }
+    .user-chip { padding: 4px; background: transparent; }
     .user-chip-text { display: none; }
     .credit { margin: 0; padding: 0 16px 12px; }
     .switcher { grid-template-columns: minmax(0, 1fr); }

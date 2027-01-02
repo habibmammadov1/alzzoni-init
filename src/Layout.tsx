@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router'
 import { useAuth } from './auth'
 import { DESIGN_PAGES, NAV_COUNTS } from './design'
@@ -5,7 +6,7 @@ import { initials } from './initials'
 import { NAV, type NavItem } from './nav'
 
 function Icon({ paths }: { paths: string }) {
-  // The markup comes only from the constants in nav.ts.
+  // The markup comes only from constants in nav.ts and in this file.
   return <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: paths }} />
 }
 
@@ -16,6 +17,31 @@ function ItemLink({ item, active }: { item: NavItem; active: boolean }) {
       <Icon paths={item.icon} /><span>{item.label}</span>
       {count ? <span className="nav-count">{count}</span> : null}
     </Link>
+  )
+}
+
+function LogoutButton() {
+  const { logout } = useAuth()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  async function leave() {
+    setBusy(true)
+    setError('')
+    try {
+      await logout()
+    } catch (e) {
+      setError((e as Error).message)
+      setBusy(false)
+    }
+  }
+  return (
+    <>
+      <button className="side-logout" type="button" disabled={busy} onClick={() => void leave()}>
+        <Icon paths='<path d="M14 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h8"/><path d="M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5"/>' />
+        {busy ? 'Çıxılır…' : 'Çıxış'}
+      </button>
+      {error && <p className="side-error" role="alert">{error}</p>}
+    </>
   )
 }
 
@@ -62,14 +88,17 @@ export function Layout() {
           Platforma <a href="https://www.beitpartners.com/" target="_blank" rel="noopener">BeIT&amp;Partners</a>
           <br />tərəfindən hazırlanıb
         </p>
-        {/* The MRP script writes the chosen role into this chip, so it is rebuilt on leaving MRP. */}
-        <NavLink className="user-chip" to="/profile" key={inMrp ? 'mrp' : 'app'}>
-          <span className="avatar" id="user-avatar">{initials(user.name)}</span>
-          <span className="user-chip-text">
-            <strong id="user-name">{user.name}</strong>
-            <small id="user-role">{user.role}</small>
-          </span>
-        </NavLink>
+        <div className="side-user">
+          {/* The MRP script writes the chosen role into this chip, so it is rebuilt on leaving MRP. */}
+          <NavLink className="user-chip" to="/profile" key={inMrp ? 'mrp' : 'app'}>
+            <span className="avatar" id="user-avatar">{initials(user.name)}</span>
+            <span className="user-chip-text">
+              <strong id="user-name">{user.name}</strong>
+              <small id="user-role">{user.role}</small>
+            </span>
+          </NavLink>
+          <LogoutButton />
+        </div>
       </aside>
       <div className="shell"><Outlet /></div>
     </div>
