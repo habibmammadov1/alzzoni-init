@@ -6,13 +6,7 @@ export type User = { id: number; name: string; role: string }
 /** The user as /auth/login and /auth/me return it. */
 export type UserResponse = { id: number; username: string; fullName: string; roleName: string }
 
-// The screens still check sample roles, where both backend admin roles are "Administrator".
-const ADMIN_ROLES = ['ADMIN', 'SUPER ADMIN']
-const toUser = ({ id, username, fullName, roleName }: UserResponse): User => ({
-  id,
-  name: fullName || username,
-  role: ADMIN_ROLES.includes((roleName ?? '').replace(/[_\s]+/g, ' ').trim().toUpperCase()) ? 'Administrator' : roleName ?? '',
-})
+const toUser = ({ id, username, fullName, roleName }: UserResponse): User => ({ id, name: fullName || username, role: roleName })
 
 type Auth = {
   user: User | null
