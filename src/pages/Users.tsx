@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { api } from '../api'
+import { api, cache } from '../api'
 import { useAuth } from '../auth'
 import { initials } from '../initials'
 
@@ -24,11 +24,19 @@ const SUPER_ADMIN = 3
 const ROLES: Record<number, string> = { [USER]: 'İstifadəçi', [ADMIN]: 'Administrator', [SUPER_ADMIN]: 'Super admin' }
 const roleLabel = (user: UserDto) => ROLES[user.roleId] ?? user.roleName
 
-/** Loads one address. `data` stays undefined until the answer arrives. */
-function useLoad<T>(path: string) {
-  const [data, setData] = useState<T>()
+/**
+ * Loads one address; without a path it waits. `data` stays undefined until the answer arrives.
+ * With `keep`, the last answer is shown at once and replaced by the new one. Not for forms: they would keep old values.
+ */
+function useLoad<T>(path: string | undefined, keep = false) {
+  const [data, setState] = useState(() => (keep && path ? cache.get(path) as T | undefined : undefined))
   const [error, setError] = useState('')
+  const setData = (value: T) => {
+    if (keep && path) cache.set(path, value)
+    setState(value)
+  }
   useEffect(() => {
+    if (!path) return
     let current = true
     api<T>('GET', path).then(
       (value) => { if (current) setData(value) },
@@ -98,7 +106,7 @@ const BackToList = () => (
 
 export function Users() {
   const { user: me } = useAuth()
-  const { data: users, setData: setUsers, error } = useLoad<UserDto[]>('/users')
+  const { data: users, setData: setUsers, error } = useLoad<UserDto[]>('/users', true)
   const [notice, setNotice] = useState(useNotice())
   const [leaving, setLeaving] = useState<UserDto>()
   // The backend checks this rule itself. Here it only hides what it would refuse.
@@ -204,6 +212,7 @@ export function UserNew() {
   async function submit(form: FormData) {
     const password = newPassword(form)
     const { message, user } = await api<Result & { user: UserDto }>('POST', '/users', { ...userBody(form), password })
+    cache.delete('/users')
     // The next step is usually to open modules for the new user.
     navigate(`/user-${user.id}`, { replace: true, state: { notice: message } })
   }
@@ -218,6 +227,10 @@ export function UserNew() {
 export function UserEdit({ id }: { id: number }) {
   const { user: me, refresh } = useAuth()
   const { data: user, setData: setUser, error } = useLoad<UserDto>(`/users/${id}`)
+  // Asked for together with the user, so the page does not wait for one answer after another.
+  const isSuper = me?.roleId === SUPER_ADMIN
+  const modules = useLoad<Module[]>(isSuper ? '/modules' : undefined, true)
+  const granted = useLoad<Module[]>(isSuper && me?.id !== id ? `/users/${id}/permissions` : undefined)
   const save = useSave(useNotice())
   useEffect(() => { document.title = `${user?.fullName ?? 'İstifadəçi'} · Alzoni ERP` }, [user])
 
@@ -233,13 +246,13 @@ export function UserEdit({ id }: { id: number }) {
 
   // The backend checks these rules itself. Here they only hide what it would refuse.
   const own = user.id === me.id
-  const isSuper = me.roleId === SUPER_ADMIN
   const canReset = !own && (isSuper ? user.roleId !== SUPER_ADMIN : me.roleId === ADMIN && user.roleId === USER)
 
   async function submit(form: FormData) {
     const body = userBody(form)
     if (own) Object.assign(body, { roleId: user!.roleId, active: user!.active })
     const result = await api<Result & { user: UserDto }>('PUT', `/users/${id}`, body)
+    cache.delete('/users')
     setUser(result.user)
     if (own) refresh()
     return result.message
@@ -251,15 +264,15 @@ export function UserEdit({ id }: { id: number }) {
       <UserForm user={user} own={own} save={{ ...save, submit }} />
       {isSuper && (user.roleId === SUPER_ADMIN
         ? <section className="card card-pad"><h2>Modul icazələri</h2><p className="muted">Super admin bütün modulları görür.</p></section>
-        : <Permissions id={id} />)}
+        : <Permissions id={id} modules={modules} granted={granted} />)}
       {canReset && <ResetPassword id={id} />}
     </main>
   )
 }
 
-function Permissions({ id }: { id: number }) {
-  const modules = useLoad<Module[]>('/modules')
-  const granted = useLoad<Module[]>(`/users/${id}/permissions`)
+type Loaded<T> = { data?: T; error: string }
+
+function Permissions({ id, modules, granted }: { id: number; modules: Loaded<Module[]>; granted: Loaded<Module[]> }) {
   const { busy, save, messages } = useSave()
   const error = modules.error || granted.error
 

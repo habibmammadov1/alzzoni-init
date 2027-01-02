@@ -12,13 +12,32 @@ export function setUnauthorizedHandler(handler: () => void) {
   onUnauthorized = handler
 }
 
-export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
+/** Answers a page may show at once while it asks again. Emptied when the signed-in user changes. */
+export const cache = new Map<string, unknown>()
+
+type Csrf = { headerName: string; token: string }
+// One token serves many writes, so a write does not wait for an extra request.
+let csrf: Promise<Csrf> | undefined
+
+/** Login and logout replace the token, and nothing of the previous user may stay. */
+function forgetSession() {
+  csrf = undefined
+  cache.clear()
+}
+
+export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown, retry = true): Promise<T> {
   const headers: Record<string, string> = {}
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  // The backend refuses writes without a CSRF token. Login and logout replace it, so each write asks for a fresh one.
+  // The backend refuses writes without a CSRF token.
   if (method !== 'GET') {
-    const csrf = await api<{ headerName: string; token: string }>('GET', '/auth/csrf')
-    headers[csrf.headerName] = csrf.token
+    csrf ??= api<Csrf>('GET', '/auth/csrf')
+    try {
+      const { headerName, token } = await csrf
+      headers[headerName] = token
+    } catch (e) {
+      csrf = undefined
+      throw e
+    }
   }
   let res: Response
   try {
@@ -32,10 +51,19 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
   }
   const data = await res.json().catch(() => undefined)
   if (!res.ok) {
-    if (res.status === 401) onUnauthorized()
+    // The token can be replaced elsewhere, such as in another tab. The refused write did nothing, so it is safe to repeat.
+    if (data?.code === 'CSRF_INVALID' && retry) {
+      csrf = undefined
+      return api<T>(method, path, body, false)
+    }
+    if (res.status === 401) {
+      forgetSession()
+      onUnauthorized()
+    }
     throw new ApiError(res.status, data?.message ?? 'Gözlənilməz xəta baş verdi.')
   }
   // Some refusals arrive with status 200 and only say so in the body.
   if (data?.success === false) throw new ApiError(res.status, data.message ?? 'Gözlənilməz xəta baş verdi.')
+  if (method === 'POST' && (path === '/auth/login' || path === '/auth/logout')) forgetSession()
   return data as T
 }
